@@ -25,9 +25,9 @@ function trMenu(value) {
   if (siteLang === 'it' || !value) return value;
   const i = { en: 0, fr: 1, de: 2 }[siteLang];
   if (OFFLINE_TRANSLATIONS[value]) return OFFLINE_TRANSLATIONS[value][i] || value;
-  let out = value;
-  Object.keys(foodTerms).sort((a, b) => b.length - a.length).forEach(k => { out = out.split(k).join(foodTerms[k][i]); });
-  return out;
+  // I nomi dei piatti e degli ingredienti restano in italiano in tutte le lingue:
+  // le descrizioni del menu non vengono tradotte parola per parola.
+  return value;
 }
 function priceNum(p) { return parseFloat(String(p).replace(',', '.')); }
 function priceDisplay(p) { return eur(priceNum(p)); }

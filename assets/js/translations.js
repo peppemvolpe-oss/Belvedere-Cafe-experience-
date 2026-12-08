@@ -1,4 +1,14 @@
 const OFFLINE_TRANSLATIONS = {
+ "Aggiungi": [
+  "Add",
+  "Ajouter",
+  "Hinzufügen"
+ ],
+ "Note, allergie, richieste...": [
+  "Notes, allergies, requests...",
+  "Notes, allergies, demandes...",
+  "Hinweise, Allergien, Wünsche..."
+ ],
  "Il locale": [
   "The venue",
   "Le lieu",
@@ -709,16 +719,6 @@ const OFFLINE_TRANSLATIONS = {
   "Le plaisir d’être ensemble",
   "Die Freude, zusammen zu sein"
  ],
- "Patatine fritte croccanti e dorate": [
-  "Crispy golden fries",
-  "Frites croustillantes et dorées",
-  "Knusprige goldene Pommes"
- ],
- "Panelle di farina di ceci · 10 pezzi": [
-  "Chickpea fritters · 10 pieces",
-  "Galettes de pois chiches · 10 pièces",
-  "Kichererbsen-Frikadellen · 10 Stück"
- ],
  "8 pezzi": [
   "8 pieces",
   "8 pièces",
@@ -733,36 +733,6 @@ const OFFLINE_TRANSLATIONS = {
   "5 pieces",
   "5 pièces",
   "5 Stück"
- ],
- "Agnello · circa 20 g": [
-  "Lamb · approx. 20 g",
-  "Agneau · env. 20 g",
-  "Lamm · ca. 20 g"
- ],
- "Manzo 200 g, lattuga, pomodoro, salsa burger": [
-  "Beef 200 g, lettuce, tomato, burger sauce",
-  "Bœuf 200 g, laitue, tomate, sauce burger",
-  "Rindfleisch 200 g, Salat, Tomate, Burgersauce"
- ],
- "Manzo 200 g, lattuga, pomodoro, cheddar, bacon, salsa burger": [
-  "Beef 200 g, lettuce, tomato, cheddar, bacon, burger sauce",
-  "Bœuf 200 g, laitue, tomate, cheddar, bacon, sauce burger",
-  "Rindfleisch 200 g, Salat, Tomate, Cheddar, Bacon, Burgersauce"
- ],
- "Manzo 200 g, lattuga, pomodoro, cheddar, salsa burger": [
-  "Beef 200 g, lettuce, tomato, cheddar, burger sauce",
-  "Bœuf 200 g, laitue, tomate, cheddar, sauce burger",
-  "Rindfleisch 200 g, Salat, Tomate, Cheddar, Burgersauce"
- ],
- "Cheddar, bacon, pulled pork, salsa BBQ": [
-  "Cheddar, bacon, pulled pork, BBQ sauce",
-  "Cheddar, bacon, porc effiloché, sauce BBQ",
-  "Cheddar, Bacon, Pulled Pork, BBQ-Sauce"
- ],
- "Lattuga, pomodoro": [
-  "Lettuce, tomato",
-  "Laitue, tomate",
-  "Salat, Tomate"
  ],
  "Petto di pollo": [
   "Chicken breast",
@@ -799,20 +769,10 @@ const OFFLINE_TRANSLATIONS = {
   "Roquette",
   "Rucola"
  ],
- "Bacon": [
-  "Bacon",
-  "Bacon",
-  "Bacon"
- ],
  "Uovo": [
   "Egg",
   "Œuf",
   "Ei"
- ],
- "Patatine": [
-  "Fries",
-  "Frites",
-  "Pommes"
  ],
  "Cipolla caramellata": [
   "Caramelised onion",
@@ -1124,11 +1084,6 @@ const OFFLINE_TRANSLATIONS = {
   "DOUBLE. ET C'EST TOUT.",
   "DOPPELT. UND FERTIG."
  ],
- "Doppio manzo 200 g, lattuga, pomodoro, cheddar, bacon, cipolla caramellata.": [
-  "Double beef 200 g, lettuce, tomato, cheddar, bacon, caramelised onion.",
-  "Double bœuf 200 g, laitue, tomate, cheddar, bacon, oignon caramélisé.",
-  "Doppeltes Rindfleisch 200 g, Salat, Tomate, Cheddar, Bacon, karamellisierte Zwiebeln."
- ],
  "+ Aggiungi al carrello": [
   "+ Add to cart",
   "+ Ajouter au panier",
@@ -1174,16 +1129,6 @@ const OFFLINE_TRANSLATIONS = {
   "N° 3 · Cocktail",
   "Nr. 3 · Cocktail"
  ],
- "Manzo, ciliegino essiccato, rucola, burrata, crudo di Parma, maionese al basilico.": [
-  "Beef, dried cherry tomato, rocket, burrata, Parma ham, basil mayonnaise.",
-  "Bœuf, tomate cerise séchée, roquette, burrata, jambon cru de Parme, mayonnaise au basilic.",
-  "Rindfleisch, getrocknete Kirschtomate, Rucola, Burrata, Parmaschinken, Basilikum-Mayonnaise."
- ],
- "Rum bianco, lime, soda, menta.": [
-  "White rum, lime, soda, mint.",
-  "Rhum blanc, citron vert, soda, menthe.",
-  "Weißer Rum, Limette, Soda, Minze."
- ],
  "+ Aggiungi": [
   "+ Add",
   "+ Ajouter",
@@ -1214,11 +1159,6 @@ const OFFLINE_TRANSLATIONS = {
   "🔥 Tiré du reel · Smashburger",
   "🔥 Aus dem Reel · Smashburger"
  ],
- "Tre hamburger, triplo bacon, triplo cheddar, salsa burger. DEVASTANTE: provalo una volta e poi torni apposta.": [
-  "Three burgers, triple bacon, triple cheddar, burger sauce. DEVASTATING: try it once and you'll come back on purpose.",
-  "Trois burgers, triple bacon, triple cheddar, sauce burger. DÉVASTATEUR : essayez-le une fois et vous reviendrez exprès.",
-  "Drei Burger, dreifacher Bacon, dreifacher Cheddar, Burgersauce. VERHEEREND: Probiere ihn einmal und du kommst absichtlich wieder."
- ],
  "Special in edizione limitata, chiedi in locale": [
   "Limited-edition special, ask at the venue",
   "Spécial en édition limitée, demandez sur place",
@@ -1229,20 +1169,10 @@ const OFFLINE_TRANSLATIONS = {
   "Demandez sur place ↗",
   "Vor Ort nachfragen ↗"
  ],
- "Manzo 200 g, crudo di Parma, rucola, burrata, maionese al basilico.": [
-  "Beef 200 g, Parma ham, rocket, burrata, basil mayonnaise.",
-  "Bœuf 200 g, jambon cru de Parme, roquette, burrata, mayonnaise au basilic.",
-  "Rindfleisch 200 g, Parmaschinken, Rucola, Burrata, Basilikum-Mayonnaise."
- ],
  "Dal reel · Burger": [
   "From the reel · Burger",
   "Tiré du reel · Burger",
   "Aus dem Reel · Burger"
- ],
- "Manzo, cheddar, bacon, pulled pork, salsa BBQ.": [
-  "Beef, cheddar, bacon, pulled pork, BBQ sauce.",
-  "Bœuf, cheddar, bacon, porc effiloché, sauce BBQ.",
-  "Rindfleisch, Cheddar, Bacon, Pulled Pork, BBQ-Sauce."
  ],
  "Reel · 5 luglio 2026": [
   "Reel · 5 July 2026",
@@ -2024,21 +1954,6 @@ const OFFLINE_TRANSLATIONS = {
   "Pour 6–8 personnes",
   "Für 6–8 Personen"
  ],
- "Crocchette di pollo piccanti": [
-  "Spicy chicken croquettes",
-  "Croquettes de poulet piquantes",
-  "Scharfe Hähnchenkroketten"
- ],
- "Doppio hamburger 200 g, lattuga, bacon, svizzero, patate con buccia, salsa burger": [
-  "Double burger 200 g, lettuce, bacon, Swiss cheese, skin-on potatoes, burger sauce",
-  "Double burger 200 g, laitue, bacon, fromage suisse, pommes de terre avec peau, sauce burger",
-  "Doppelter Burger 200 g, Salat, Bacon, Schweizer Käse, Kartoffeln mit Schale, Burgersauce"
- ],
- "Doppio hamburger, lattuga, bacon, svizzero, salame piccante, patatine, tabasco, salsa rosa": [
-  "Double burger, lettuce, bacon, Swiss cheese, spicy salami, fries, Tabasco, pink sauce",
-  "Double burger, laitue, bacon, fromage suisse, salami piquant, frites, Tabasco, sauce rose",
-  "Doppelter Burger, Salat, Bacon, Schweizer Käse, scharfe Salami, Pommes, Tabasco, rosa Sauce"
- ],
  "💬 WhatsApp": [
   "💬 WhatsApp",
   "💬 WhatsApp",
@@ -2053,11 +1968,6 @@ const OFFLINE_TRANSLATIONS = {
   "For information about ingredients, allergens and product availability, our staff will be happy to help.",
   "Pour toute information sur les ingrédients, les allergènes et la disponibilité des produits, notre équipe est à votre disposition.",
   "Für Informationen zu Zutaten, Allergenen und Verfügbarkeit der Produkte steht dir unser Personal gerne zur Verfügung."
- ],
- "Doppio manzo 200 g, lattuga, pomodoro, cheddar, bacon, cipolla caramellata": [
-  "Double beef 200 g, lettuce, tomato, cheddar, bacon, caramelised onion.",
-  "Double bœuf 200 g, laitue, tomate, cheddar, bacon, oignon caramélisé.",
-  "Doppeltes Rindfleisch 200 g, Salat, Tomate, Cheddar, Bacon, karamellisierte Zwiebeln."
  ],
  "giorno": [
   "day",
@@ -2175,712 +2085,5 @@ const categoryTranslations = {
   "Gin",
   "Gin",
   "Gin"
- ]
-};
-const foodTerms = {
- "Patatine fritte croccanti e dorate": [
-  "Crispy golden fries",
-  "Frites croustillantes et dorées",
-  "Knusprige goldene Pommes"
- ],
- "Panelle di farina di ceci · 10 pezzi": [
-  "Chickpea fritters · 10 pieces",
-  "Galettes de pois chiches · 10 pièces",
-  "Kichererbsen-Frikadellen · 10 Stück"
- ],
- "Manzo": [
-  "Beef",
-  "Bœuf",
-  "Rindfleisch"
- ],
- "lattuga": [
-  "lettuce",
-  "laitue",
-  "Salat"
- ],
- "pomodoro": [
-  "tomato",
-  "tomate",
-  "Tomate"
- ],
- "cheddar": [
-  "cheddar",
-  "cheddar",
-  "Cheddar"
- ],
- "bacon": [
-  "bacon",
-  "bacon",
-  "Bacon"
- ],
- "salsa burger": [
-  "burger sauce",
-  "sauce burger",
-  "Burgersauce"
- ],
- "Prosciutto cotto": [
-  "cooked ham",
-  "jambon cuit",
-  "Kochschinken"
- ],
- "Prosciutto crudo": [
-  "cured ham",
-  "jambon cru",
-  "Rohschinken"
- ],
- "Petto di pollo": [
-  "chicken breast",
-  "blanc de poulet",
-  "Hähnchenbrust"
- ],
- "Porchetta": [
-  "Italian roast pork",
-  "porchetta",
-  "Italienischer Schweinebraten"
- ],
- "Mozzarella": [
-  "mozzarella",
-  "mozzarella",
-  "Mozzarella"
- ],
- "rucola": [
-  "rocket",
-  "roquette",
-  "Rucola"
- ],
- "Uovo": [
-  "egg",
-  "œuf",
-  "Ei"
- ],
- "Patatine": [
-  "fries",
-  "frites",
-  "Pommes"
- ],
- "Cipolla caramellata": [
-  "caramelised onion",
-  "oignon caramélisé",
-  "Karamellisierte Zwiebeln"
- ],
- "salsa BBQ": [
-  "BBQ sauce",
-  "sauce BBQ",
-  "BBQ-Sauce"
- ],
- "Anelli di cipolla": [
-  "Onion rings",
-  "Rondelles d’oignon",
-  "Zwiebelringe"
- ],
- "funghi": [
-  "mushrooms",
-  "champignons",
-  "Pilze"
- ],
- "formaggio": [
-  "cheese",
-  "fromage",
-  "Käse"
- ],
- "pollo": [
-  "chicken",
-  "poulet",
-  "Hähnchen"
- ],
- "maionese": [
-  "mayonnaise",
-  "mayonnaise",
-  "Mayonnaise"
- ],
- "limone": [
-  "lemon",
-  "citron",
-  "Zitrone"
- ],
- "menta": [
-  "mint",
-  "menthe",
-  "Minze"
- ],
- "Prosciutto": [
-  "ham",
-  "jambon",
-  "Schinken"
- ],
- "tonno": [
-  "tuna",
-  "thon",
-  "Thunfisch"
- ],
- "mais": [
-  "corn",
-  "maïs",
-  "Mais"
- ],
- "olive": [
-  "olives",
-  "olives",
-  "Oliven"
- ],
- "basilico": [
-  "basil",
-  "basilic",
-  "Basilikum"
- ],
- "cipolla": [
-  "onion",
-  "oignon",
-  "Zwiebel"
- ],
- "pomodori secchi": [
-  "sun-dried tomatoes",
-  "tomates séchées",
-  "Getrocknete Tomaten"
- ],
- "scaglie": [
-  "shavings",
-  "copeaux",
-  "Späne"
- ],
- "Panna": [
-  "cream",
-  "crème",
-  "Sahne"
- ],
- "Yogurt": [
-  "Yogurt",
-  "Yaourt",
-  "Joghurt"
- ],
- "arachidi": [
-  "peanuts",
-  "cacahuètes",
-  "Erdnüsse"
- ],
- "manzo": [
-  "beef",
-  "bœuf",
-  "Rindfleisch"
- ],
- "Lattuga": [
-  "Lettuce",
-  "Laitue",
-  "Salat"
- ],
- "Rucola": [
-  "Rocket",
-  "Roquette",
-  "Rucola"
- ],
- "Bacon": [
-  "Bacon",
-  "Bacon",
-  "Bacon"
- ],
- "Cheddar": [
-  "Cheddar",
-  "Cheddar",
-  "Cheddar"
- ],
- "uovo": [
-  "egg",
-  "œuf",
-  "Ei"
- ],
- "mozzarella": [
-  "mozzarella",
-  "mozzarella",
-  "Mozzarella"
- ],
- "porchetta": [
-  "Italian roast pork",
-  "porchetta",
-  "Italienischer Schweinebraten"
- ],
- "burrata": [
-  "burrata",
-  "burrata",
-  "Burrata"
- ],
- "scamorza": [
-  "smoked scamorza",
-  "scamorza fumée",
-  "geräucherter Scamorza"
- ],
- "scamorza affumicata": [
-  "smoked scamorza",
-  "scamorza fumée",
-  "geräucherter Scamorza"
- ],
- "affumicato": [
-  "smoked",
-  "fumé",
-  "geräuchert"
- ],
- "affumicata": [
-  "smoked",
-  "fumée",
-  "geräuchert"
- ],
- "prosciutto cotto": [
-  "cooked ham",
-  "jambon cuit",
-  "Kochschinken"
- ],
- "prosciutto crudo": [
-  "cured ham",
-  "jambon cru",
-  "Rohschinken"
- ],
- "crudo di Parma": [
-  "Parma ham",
-  "jambon cru de Parme",
-  "Parmaschinken"
- ],
- "cotto di Praga": [
-  "Prague ham",
-  "jambon de Prague",
-  "Prager Schinken"
- ],
- "pulled pork": [
-  "pulled pork",
-  "porc effiloché",
-  "Pulled Pork"
- ],
- "maionese al basilico": [
-  "basil mayonnaise",
-  "mayonnaise au basilic",
-  "Basilikum-Mayonnaise"
- ],
- "maionese al pepe nero": [
-  "black pepper mayonnaise",
-  "mayonnaise au poivre noir",
-  "Mayonnaise mit schwarzem Pfeffer"
- ],
- "pesto di basilico": [
-  "basil pesto",
-  "pesto au basilic",
-  "Basilikumpesto"
- ],
- "mozzarella fior di latte": [
-  "fior di latte mozzarella",
-  "mozzarella fior di latte",
-  "Fior-di-Latte-Mozzarella"
- ],
- "formaggio a cubetti": [
-  "diced cheese",
-  "fromage en dés",
-  "Käsewürfel"
- ],
- "formaggio affumicato": [
-  "smoked cheese",
-  "fromage fumé",
-  "geräucherter Käse"
- ],
- "stick di pollo": [
-  "chicken sticks",
-  "bâtonnets de poulet",
-  "Hähnchensticks"
- ],
- "Buns": [
-  "Buns",
-  "Buns",
-  "Buns"
- ],
- "carne smash": [
-  "smashed beef",
-  "bœuf smash",
-  "Smash-Rindfleisch"
- ],
- "doppia carne smash": [
-  "double smashed beef",
-  "double bœuf smash",
-  "doppeltes Smash-Rindfleisch"
- ],
- "tripla carne smash": [
-  "triple smashed beef",
-  "triple bœuf smash",
-  "dreifaches Smash-Rindfleisch"
- ],
- "doppio": [
-  "double",
-  "double",
-  "doppelt"
- ],
- "doppia": [
-  "double",
-  "double",
-  "doppelte"
- ],
- "triplo": [
-  "triple",
-  "triple",
-  "dreifach"
- ],
- "tripla": [
-  "triple",
-  "triple",
-  "dreifache"
- ],
- "cetriolini": [
-  "gherkins",
-  "cornichons",
-  "Cornichons"
- ],
- "pancetta": [
-  "pancetta",
-  "pancetta",
-  "Pancetta"
- ],
- "emmental": [
-  "Emmental",
-  "emmental",
-  "Emmentaler"
- ],
- "svizzero": [
-  "Swiss cheese",
-  "fromage suisse",
-  "Schweizer Käse"
- ],
- "salame piccante": [
-  "spicy salami",
-  "salami piquant",
-  "scharfe Salami"
- ],
- "tabasco": [
-  "Tabasco",
-  "Tabasco",
-  "Tabasco"
- ],
- "salsa rosa": [
-  "pink sauce",
-  "sauce rose",
-  "rosa Sauce"
- ],
- "salsa andalusa": [
-  "Andalusian sauce",
-  "sauce andalouse",
-  "andalusische Sauce"
- ],
- "salsa brasil": [
-  "Brazilian sauce",
-  "sauce brésilienne",
-  "brasilianische Sauce"
- ],
- "ventricina": [
-  "ventricina",
-  "ventricina",
-  "Ventricina"
- ],
- "primosale": [
-  "primosale cheese",
-  "primosale",
-  "Primosale"
- ],
- "funghi piccanti": [
-  "spicy mushrooms",
-  "champignons piquants",
-  "scharfe Pilze"
- ],
- "patate": [
-  "potatoes",
-  "pommes de terre",
-  "Kartoffeln"
- ],
- "patate twist": [
-  "twister fries",
-  "frites twist",
-  "Twister-Pommes"
- ],
- "patate con buccia": [
-  "skin-on potatoes",
-  "pommes de terre avec peau",
-  "Kartoffeln mit Schale"
- ],
- "pane a cassetta": [
-  "sandwich bread",
-  "pain de mie",
-  "Toastbrot"
- ],
- "pane al formaggio affumicato": [
-  "smoked-cheese bread",
-  "pain au fromage fumé",
-  "Brot mit geräuchertem Käse"
- ],
- "pane di patate": [
-  "potato bread",
-  "pain de pomme de terre",
-  "Kartoffelbrot"
- ],
- "carne": [
-  "beef",
-  "viande",
-  "Rindfleisch"
- ],
- "hamburger": [
-  "burger",
-  "burger",
-  "Burger"
- ],
- "Hamburger": [
-  "Burger",
-  "Burger",
-  "Burger"
- ],
- "Burger vegano": [
-  "Vegan burger",
-  "Burger vegan",
-  "Veganer Burger"
- ],
- "Cordon bleu": [
-  "Cordon bleu",
-  "Cordon bleu",
-  "Cordon bleu"
- ],
- "Pollo croccante corn flakes": [
-  "Crispy corn-flakes chicken",
-  "Poulet croustillant aux corn flakes",
-  "Knuspriges Cornflakes-Hähnchen"
- ],
- "Bresaola": [
-  "bresaola",
-  "bresaola",
-  "Bresaola"
- ],
- "Philadelphia": [
-  "Philadelphia cheese",
-  "Philadelphia",
-  "Philadelphia"
- ],
- "grana": [
-  "Grana cheese",
-  "grana",
-  "Grana"
- ],
- "scaglie di grana": [
-  "Grana shavings",
-  "copeaux de grana",
-  "Grana-Späne"
- ],
- "parmigiano": [
-  "Parmesan",
-  "parmesan",
-  "Parmesan"
- ],
- "paté di olive nere": [
-  "black olive pâté",
-  "pâté d’olives noires",
-  "Schwarze-Oliven-Pastete"
- ],
- "pomodoro secco": [
-  "sun-dried tomato",
-  "tomate séchée",
-  "getrocknete Tomate"
- ],
- "ciliegino": [
-  "cherry tomato",
-  "tomate cerise",
-  "Kirschtomate"
- ],
- "ciliegino essiccato": [
-  "dried cherry tomato",
-  "tomate cerise séchée",
-  "getrocknete Kirschtomate"
- ],
- "Panelle": [
-  "Chickpea fritters",
-  "Galettes de pois chiches",
-  "Kichererbsen-Frikadellen"
- ],
- "cipolla di Tropea": [
-  "Tropea onion",
-  "oignon de Tropea",
-  "Tropea-Zwiebel"
- ],
- "vermouth rosso": [
-  "red vermouth",
-  "vermouth rouge",
-  "roter Wermut"
- ],
- "soda": [
-  "soda",
-  "soda",
-  "Soda"
- ],
- "dry vermouth": [
-  "dry vermouth",
-  "vermouth dry",
-  "trockener Wermut"
- ],
- "scorza di limone": [
-  "lemon zest",
-  "zeste de citron",
-  "Zitronenzeste"
- ],
- "arancia": [
-  "orange",
-  "orange",
-  "Orange"
- ],
- "lime": [
-  "lime",
-  "citron vert",
-  "Limette"
- ],
- "zucchero di canna": [
-  "brown sugar",
-  "sucre de canne",
-  "Rohrzucker"
- ],
- "succo di pesca": [
-  "peach juice",
-  "jus de pêche",
-  "Pfirsichsaft"
- ],
- "Rum bianco": [
-  "White rum",
-  "Rhum blanc",
-  "Weißer Rum"
- ],
- "ananas": [
-  "pineapple",
-  "ananas",
-  "Ananas"
- ],
- "cocco": [
-  "coconut",
-  "noix de coco",
-  "Kokosnuss"
- ],
- "Rum scuro": [
-  "Dark rum",
-  "Rhum brun",
-  "Dunkler Rum"
- ],
- "succo di limone": [
-  "lemon juice",
-  "jus de citron",
-  "Zitronensaft"
- ],
- "granatina": [
-  "grenadine",
-  "grenadine",
-  "Grenadine"
- ],
- "Vodka alla pesca": [
-  "Peach vodka",
-  "Vodka pêche",
-  "Pfirsich-Vodka"
- ],
- "vodka pesca": [
-  "peach vodka",
-  "vodka pêche",
-  "Pfirsich-Vodka"
- ],
- "gin": [
-  "gin",
-  "gin",
-  "Gin"
- ],
- "rum": [
-  "rum",
-  "rhum",
-  "Rum"
- ],
- "cola": [
-  "cola",
-  "cola",
-  "Cola"
- ],
- "zenzero": [
-  "ginger",
-  "gingembre",
-  "Ingwer"
- ],
- "Tiramisù semifreddo": [
-  "Semi-frozen tiramisu",
-  "Tiramisù semifreddo",
-  "Halbgefrorenes Tiramisù"
- ],
- "Yogurt variegato al mango e granella di savoiardo": [
-  "Mango-swirl yogurt with ladyfinger crumble",
-  "Yaourt marbré à la mangue et éclats de savoiardi",
-  "Joghurt mit Mango und Savoiardi-Bröseln"
- ],
- "Con granella di biscotti al cacao": [
-  "With cocoa biscuit crumble",
-  "Avec des éclats de biscuits au cacao",
-  "Mit Kakao-Keks-Bröseln"
- ],
- "Con granella di pistacchio": [
-  "With pistachio crumble",
-  "Avec des éclats de pistache",
-  "Mit Pistazien-Bröseln"
- ],
- "Crema di arachidi e granella di noccioline": [
-  "Peanut cream and hazelnut crumble",
-  "Crème de cacahuètes et éclats de noisettes",
-  "Erdnusscreme und Haselnuss-Brösel"
- ],
- "cipolla caramellata": [
-  "caramelised onion",
-  "oignon caramélisé",
-  "karamellisierte Zwiebeln"
- ],
- "Pane a cassetta": [
-  "sandwich bread",
-  "pain de mie",
-  "Toastbrot"
- ],
- "Pane di patate": [
-  "potato bread",
-  "pain de pomme de terre",
-  "Kartoffelbrot"
- ],
- "Pane al formaggio affumicato": [
-  "smoked-cheese bread",
-  "pain au fromage fumé",
-  "Brot mit geräuchertem Käse"
- ],
- "Crudo di Parma": [
-  "Parma ham",
-  "jambon cru de Parme",
-  "Parmaschinken"
- ],
- "anelli di cipolla": [
-  "onion rings",
-  "rondelles d’oignon",
-  "Zwiebelringe"
- ],
- "24 mesi": [
-  "24 months",
-  "24 mois",
-  "24 Monate"
- ],
- "pomodoro secco pachino": [
-  "Pachino sun-dried tomato",
-  "tomate séchée de Pachino",
-  "getrocknete Pachino-Tomate"
- ],
- "patatine": [
-  "fries",
-  "frites",
-  "Pommes"
- ],
- "Pulled pork": [
-  "Pulled pork",
-  "Porc effiloché",
-  "Pulled Pork"
- ],
- "ginger beer": [
-  "ginger beer",
-  "ginger beer",
-  "Ginger Beer"
- ],
- " e ": [
-  " and ",
-  " et ",
-  " und "
  ]
 };
