@@ -5,36 +5,38 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QR Menu — Belvedere Café</title>
 <meta name="description" content="Inquadra il QR e apri il menu del Belvedere Café, Grotte.">
+<meta name="author" content="Giuseppe Volpe">
+<link rel="canonical" href="https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/qr.html">
 <link rel="stylesheet" href="assets/css/style.css">
-<style>body{display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}.qr-box{padding:32px}.qr-box img,.qr-box svg{width:min(320px,80vw);background:#fff;padding:16px;border-radius:20px}</style>
+<style>
+body{display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.qr-box{padding:32px 20px}
+.qr-box img,.qr-box svg{width:min(320px,80vw);background:#fff;padding:16px;border-radius:20px;margin:24px auto}
+.qr-box h1{font-size:44px;margin-bottom:10px}
+.qr-box .muted{color:#6f6d5f}
+.qr-box .fine{font-size:13px;color:#6f6d5f;margin-top:20px}
+</style>
 </head>
 <body>
-<main class="wrap qr-box">
-  <div class="kicker">Belvedere Café · Grotte</div>
-  <h1>Il menu, in un attimo.</h1>
-  <p class="muted">Inquadra il QR con la fotocamera: si apre il sito con menu, ordini e prenotazioni.</p>
+<main class="qr-box">
+  <p class="section-label">Belvedere Café · Grotte</p>
+  <h1 data-i18n="Il menu, in un attimo.">Il menu, in un attimo.</h1>
+  <p class="muted" data-i18n="Inquadra il QR con la fotocamera: si apre il sito con menu, ordini e prenotazioni.">Inquadra il QR con la fotocamera: si apre il sito con menu, ordini e prenotazioni.</p>
   <img src="assets/qr-menu.svg" alt="QR code per aprire il sito del Belvedere Café">
-  <p><a class="btn" href="index.html">Apri il sito ↗</a></p>
+  <p><a class="btn" href="index.html" data-i18n="Apri il sito ↗">Apri il sito ↗</a></p>
   <p class="fine">QR punta a: https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/</p>
 </main>
+<script src="assets/js/translations.js"></script>
 <script>
 (function () {
-  var T = {
-    "Il menu, in un attimo.": ["The menu, in a moment.", "Le menu, en un instant.", "Das Menü, in einem Augenblick."],
-    "Inquadra il QR con la fotocamera: si apre il sito con menu, ordini e prenotazioni.": ["Scan the QR code with your camera: the website with menu, orders and bookings will open.", "Scannez le QR code avec l’appareil photo : le site avec menu, commandes et réservations s’ouvrira.", "Scanne den QR-Code mit der Kamera: Die Website mit Menü, Bestellungen und Reservierungen öffnet sich."],
-    "Apri il sito ↗": ["Open the website ↗", "Ouvrir le site ↗", "Website öffnen ↗"]
-  };
-  var lang = 'it';
-  try { lang = localStorage.getItem('belvedere-language') || 'it'; } catch (e) {}
-  if (['en', 'fr', 'de'].indexOf(lang) < 0) return;
+  var lang = "it";
+  try { lang = localStorage.getItem("belvedere-language") || "it"; } catch (e) {}
+  if (["en", "fr", "de"].indexOf(lang) < 0) return;
   var idx = { en: 0, fr: 1, de: 2 }[lang];
   document.documentElement.lang = lang;
-  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  var nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(function (n) {
-    var k = n.nodeValue.trim();
-    if (T[k]) n.nodeValue = n.nodeValue.replace(k, T[k][idx]);
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var entry = TRANSLATIONS[el.getAttribute("data-i18n")];
+    if (entry) el.textContent = entry[idx];
   });
 })();
 </script>

@@ -2,385 +2,243 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Belvedere Café — Grotte | Vieni affamato, esci felice</title>
-<meta name="description" content="Belvedere Café a Grotte: terrazza al tramonto, AperiSpritz il sabato, DJ set, burger, panini, smashburger, pinse, cocktail e gin. Ordina o prenota un tavolo via WhatsApp. Via Francesco Crispi 151, Grotte (AG).">
-<meta name="theme-color" content="#ff6b2c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belvedere Café — Grotte · Il gusto di stare insieme</title>
+<meta name="description" content="Belvedere Café, Grotte (AG). Menu, pizze dal forno Cuppone, aperitivi, prenotazioni e ordini su WhatsApp.">
 <meta name="author" content="Giuseppe Volpe">
+<link rel="canonical" href="https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/">
+<meta property="og:title" content="Belvedere Café — Grotte">
+<meta property="og:description" content="Il gusto di stare insieme. Menu, pizze, aperitivi e prenotazioni.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Belvedere Café — Vieni affamato, esci felice">
-<meta property="og:description" content="Il gusto di stare insieme. Burger, cocktail, gin e feste private nel cuore di Grotte.">
 <meta property="og:url" content="https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123524'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffc53d'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarOrPub","name":"Belvedere Café","description":"Caffetteria, panineria, hamburgeria, gelateria e cocktail bar a Grotte.","servesCuisine":["Burger","Panini","Cocktail","Gin"],"priceRange":"€€","telephone":"+39 329 081 0027","address":{"@type":"PostalAddress","streetAddress":"Via Francesco Crispi, 151","addressLocality":"Grotte","postalCode":"92020","addressRegion":"AG","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":37.406869,"longitude":13.701425},"url":"https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/","sameAs":["https://www.instagram.com/belvedere_cafe/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday"],"opens":"06:30","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"06:30","closes":"01:45"}]}
-</script>
 </head>
 <body>
-<div class="ticker" aria-hidden="true"><span>🍕 FORNO CUPPONE • LE PIZZE ARRIVANO • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRAZZA AL TRAMONTO • FESTE PRIVATE • GROTTE • SICILIA •&nbsp;</span><span>🍕 FORNO CUPPONE • LE PIZZE ARRIVANO • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRAZZA AL TRAMONTO • FESTE PRIVATE • GROTTE • SICILIA •&nbsp;</span></div>
-<header class="site">
+
+<header>
   <div class="bar">
-    <a class="logo" href="#top">BELVEDERE<b>.</b></a>
-    <nav class="main">
-      <a href="#terrazza">Terrazza</a><a href="#aperispritz">AperiSpritz</a><a href="#settimana">La settimana</a><a href="#panino">Il panino</a><a href="#instagram">Instagram</a><a href="#menu">Menu</a><a href="#pizze">Le Pizze</a><a href="#feste">Feste</a><a href="#orari">Orari</a><a href="#contatti">Contatti</a>
+    <a class="wordmark" href="#" data-goto="home">Belvedere <em>Café</em></a>
+    <nav class="main" aria-label="Sezioni">
+      <button type="button" data-view="home" aria-current="true" data-i18n="Home">Home</button>
+      <button type="button" data-view="menu" data-i18n="Menu">Menu</button>
+      <button type="button" data-view="pizze" data-i18n="Pizze">Pizze</button>
+      <button type="button" data-view="eventi" data-i18n="Eventi">Eventi</button>
+      <button type="button" data-view="gallery" data-i18n="Gallery">Gallery</button>
+      <button type="button" data-view="contatti" data-i18n="Contatti">Contatti</button>
     </nav>
-    <select id="siteLanguage" aria-label="Lingua">
-      <option value="it">IT</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option>
-    </select>
-    <button type="button" class="btn small" id="cartOpen">Carrello <span id="cartCount" hidden>0</span></button>
+    <div class="langs" role="group" aria-label="Lingua">
+      <button type="button" data-lang="it" aria-pressed="true">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <button type="button" class="cart-btn" id="cart-open"><span data-i18n="Carrello">Carrello</span><span class="count" id="cart-count" hidden>0</span></button>
   </div>
 </header>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="kicker">Grotte · Sicilia · Via Francesco Crispi 151</div>
-      <h1 class="big">VIENI<br>AFFAMATO.<br><em>ESCI FELICE.</em></h1>
-      <p class="lede"><span data-i18n="Il gusto di stare">Il gusto di stare</span> <span data-i18n="insieme">insieme</span>. Burger, panini, cocktail, una ricca selezione di gin e serate da condividere nel cuore di Grotte.</p>
-      <p><span class="badge-open" id="openBadge"><span aria-hidden="true">●</span> <span id="openBadgeText">Orari indicativi</span></span></p>
-      <div class="cta-row">
-        <a class="btn" href="#menu">Ordina ora ↓</a>
-        <a class="btn ghost" href="#prenota">Prenota un tavolo</a>
-        <a class="ig-btn" href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Seguici su Instagram @belvedere_cafe ↗</a>
-      </div>
-      <div>
-        <span class="pill">🌅 Terrazza al tramonto</span>
-        <span class="pill">🍔 164 piatti nel menu</span>
-        <span class="pill">🍸 24 cocktail</span>
-        <span class="pill">⭐ #1 caffè a Grotte</span>
-        <a class="pill" style="text-decoration:none;color:var(--ink)" href="#pizze">🍕 Le pizze arrivano</a>
-      </div>
-      <div class="share-row">
-        <a href="https://wa.me/?text=Guarda%20il%20Belvedere%20Caf%C3%A9%20a%20Grotte%3A%20https%3A%2F%2Fpeppemvolpe-oss.github.io%2FBelvedere-Cafe-experience-%2F" target="_blank" rel="noopener">Condividi su WhatsApp</a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpeppemvolpe-oss.github.io%2FBelvedere-Cafe-experience-%2F" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Instagram ↗</a>
-        <button type="button" id="copyLink">Copia il link</button>
-        <button type="button" id="shareBtn">Condividi ↗</button>
+<main>
+  <!-- Copertina: una sola schermata -->
+  <section class="view active" id="view-home">
+    <div class="cover">
+      <img class="bg" data-img="hero" alt="La terrazza del Belvedere Café al tramonto">
+      <div class="cover-inner">
+        <p class="eyebrow" data-i18n="Grotte · Sicilia">Grotte · Sicilia</p>
+        <h1>Belvedere Café</h1>
+        <p class="tagline" data-i18n="Il gusto di stare insieme">Il gusto di stare insieme</p>
+        <p class="today" id="today-line"></p>
+        <div class="cover-actions">
+          <button type="button" class="btn btn-light" data-goto="menu" data-i18n="Menu">Menu</button>
+          <button type="button" class="btn btn-outline" data-panel="booking" data-i18n="Prenota">Prenota</button>
+          <button type="button" class="btn btn-accent" data-goto="menu" data-i18n="Ordina">Ordina</button>
+        </div>
       </div>
     </div>
-    <div class="hero-photo"><img data-img="hero" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Ambiente accogliente di un café"></div>
-  </div>
-</section>
+  </section>
 
-<section class="sunset" id="terrazza">
-  <div class="wrap">
-    <div class="string-lights" aria-hidden="true"></div>
-    <div class="kicker">La terrazza · Come su Instagram</div>
-    <h2 class="big" style="font-size:clamp(36px,6vw,64px);color:#fff">TERRAZZA<br>AL TRAMONTO.</h2>
-    <p class="lede">Lucine a filo, erba sintetica, tavoli all'aperto e sedie rosse e arancioni. Quando il sole cala su Grotte, la terrazza del Belvedere diventa il posto dove stare: rilassati, in compagnia, con un cocktail arancione in mano.</p>
-    <ul class="terrazza-list">
-      <li>🍹 Aperol Spritz e cocktail arancioni</li>
-      <li>🧀 Taglieri di salumi e formaggi da condividere</li>
-      <li>🥜 Patatine e pistacchi con l'aperitivo</li>
-      <li>🎧 DJ set e musica dal vivo sotto la tettoia</li>
-    </ul>
-    <p><a class="btn" href="#prenota">Prenota la terrazza ↗</a>
-    <a class="ig-btn ghost" href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Guarda la terrazza su Instagram ↗</a></p>
-  </div>
-</section>
+  <!-- Menu: una categoria alla volta, 12 piatti per volta -->
+  <section class="view" id="view-menu">
+    <div class="wrap page">
+      <p class="section-label">Belvedere Café</p>
+      <h2 data-i18n="Menu">Menu</h2>
+      <div class="menu-tools">
+        <input class="search" id="menu-search" type="search" data-i18n-ph="Cerca un piatto…" placeholder="Cerca un piatto…" aria-label="Cerca nel menu">
+        <div class="chips" id="chips" role="group" aria-label="Categorie"></div>
+        <p class="menu-count" id="menu-count"></p>
+      </div>
+      <ul class="dishes" id="dish-list"></ul>
+      <div class="more-wrap"><button type="button" class="btn btn-ghost" id="show-more" data-i18n="Mostra altri">Mostra altri</button></div>
+      <div class="menu-photo"><img data-img="burger" alt="Burger" loading="lazy"></div>
+    </div>
+  </section>
 
-<section class="aperol" id="aperispritz">
-  <div class="wrap grid2">
-    <div>
-      <div class="kicker">Ogni sabato · Dalle 18:00</div>
-      <h2 class="big" style="font-size:clamp(36px,6vw,64px);color:#fff">APERISPRITZ.</h2>
-      <p class="lede">Bella gente, aperitivi gustosi, relax e sunset. Il sabato dalle 18:00 la terrazza si accende: Spritz a 3 €, DJ set e l'aperitivo come piace a noi.</p>
-      <p class="price-big">Spritz a 3 €</p>
-      <p><a class="btn" style="background:#fff;color:var(--orange2);border-color:#fff" href="#prenota">Prenota il sabato ↗</a>
-      <a class="ig-btn ghost" href="https://www.instagram.com/reel/DZOUvmFolsZ/" target="_blank" rel="noopener">Guarda il reel dell'AperiSpritz ↗</a></p>
-    </div>
-    <div class="card" style="color:var(--ink)">
-      <div class="kicker">🎧 Il venerdì sera</div>
-      <h3>Il Venerdì Della Montagna</h3>
-      <p>Ogni venerdì dalle 23:00, dopo il Joker Show: ingresso libero, DJ set con i resident DJ Kalos_Wild e DaDDo_dj. Musica, cocktail e la terrazza fino a tardi.</p>
-      <p class="muted">In arrivo anche la festa della birra: segui <a href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">@belvedere_cafe</a> per la data.</p>
-      <p><a class="btn small" href="#settimana">Tutti gli eventi della settimana ↓</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="settimana">
-  <div class="wrap">
-    <div class="kicker">La settimana al Belvedere</div>
-    <h2 class="big" style="font-size:clamp(34px,5vw,56px)">OGNI SETTIMANA,<br>UN MOTIVO PER USCIRE.</h2>
-    <div class="grid3" style="margin-top:24px">
-      <article class="card" style="color:var(--ink)">
-        <div class="kicker">🍲 Ogni giovedì</div>
-        <h3>La serata rustica</h3>
-        <p>Trippa, cotenna e i sapori di una volta. La sfida del giovedì: vieni, assaggia, e raccontalo a chi non c'era.</p>
-        <p class="count" id="countdown">—</p>
-        <p class="muted" id="nextThursday">Prossima serata rustica: giovedì</p>
-        <a class="btn small" href="#prenota">Prenota il giovedì ↗</a>
-      </article>
-      <article class="card" style="color:var(--ink)">
-        <div class="kicker">🎧 Ogni venerdì · Dalle 23:00</div>
-        <h3>Il Venerdì Della Montagna</h3>
-        <p>Il venerdì sera, dopo il Joker Show: ingresso libero e DJ set con i resident DJ Kalos_Wild e DaDDo_dj. Con DJ Daddo la terrazza balla fino a tardi.</p>
-        <p><a href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Segui le serate su Instagram ↗</a></p>
-      </article>
-      <article class="card" style="color:var(--ink)">
-        <div class="kicker">🎉 Feste</div>
-        <h3>Compleanni e diciottesimi</h3>
-        <p>Dai diciottesimi alle feste per bambini, con animazione e gonfiabili. Tu porta il motivo, al resto pensiamo insieme.</p>
-        <p><a href="#feste">Organizza la tua festa ↗</a></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sun" id="panino">
-  <div class="wrap week">
-    <div class="week-photo"><img loading="lazy" data-img="burger" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Burger del Belvedere"></div>
-    <div>
-      <div class="kicker">Il panino della settimana</div>
-      <h2 class="big" style="font-size:clamp(36px,5vw,60px)">BELVEDERE.<br>DOPPIO. E BASTA.</h2>
-      <p class="lede">Doppio manzo 200 g, lattuga, pomodoro, cheddar, bacon, cipolla caramellata.</p>
-      <p class="price-big">€ 10,50</p>
-      <p><button type="button" class="btn green" data-add="Burger menu||Belvedere">+ Aggiungi al carrello</button>
-      <a class="btn ghost" href="#menu">Vedi tutti i burger ↓</a></p>
-      <p class="muted">Se non sai cosa prendere, prendi questo. Se lo conosci già, sai perché torni.</p>
-    </div>
-  </div>
-</section>
-
-<section id="primavolta">
-  <div class="wrap">
-    <div class="kicker">Se è la prima volta</div>
-    <h2 class="big" style="font-size:clamp(34px,5vw,56px)">PROVA QUESTI TRE.<br>POI DECIDI TU.</h2>
-    <div class="first" style="margin-top:24px">
-      <article class="dish-card"><div class="kicker">N. 1 · Burger</div><h3>Belvedere</h3><p class="muted">Doppio manzo 200 g, lattuga, pomodoro, cheddar, bacon, cipolla caramellata.</p><p class="price-big">€ 10,50</p><button type="button" class="btn small" data-add="Burger menu||Belvedere">+ Aggiungi</button></article>
-      <article class="dish-card"><div class="kicker">N. 2 · Burger</div><h3>Burrata burger</h3><p class="muted">Manzo, ciliegino essiccato, rucola, burrata, crudo di Parma, maionese al basilico.</p><p class="price-big">€ 11,00</p><button type="button" class="btn small" data-add="Burger menu||Burrata burger">+ Aggiungi</button></article>
-      <article class="dish-card"><div class="kicker">N. 3 · Cocktail</div><h3>Mojito</h3><p class="muted">Rum bianco, lime, soda, menta.</p><p class="price-big">€ 6,00</p><button type="button" class="btn small" data-add="Cocktail||Mojito">+ Aggiungi</button></article>
-    </div>
-  </div>
-</section>
-
-<section class="night" id="instagram">
-  <div class="wrap">
-    <div class="string-lights" aria-hidden="true"></div>
-    <div class="kicker">Visto su Instagram · @belvedere_cafe</div>
-    <h2 class="big" style="font-size:clamp(34px,5vw,56px);color:#fff">VISTO SU INSTAGRAM.<br>PROVALO DAL VIVO.</h2>
-    <p class="lede">I piatti e le serate che spopolano sui reel del Belvedere: smash burger devastanti, la terrazza al tramonto, l'AperiSpritz del sabato e i DJ set del venerdì.</p>
-    <div class="first" style="margin-top:24px">
-      <article class="ig-dish"><div class="kicker">🔥 Dal reel · Smashburger</div><h3>Triple Bacon</h3><p class="muted">Tre hamburger, triplo bacon, triplo cheddar, salsa burger. DEVASTANTE: provalo una volta e poi torni apposta.</p><p class="special">Special in edizione limitata, chiedi in locale</p><p><a class="btn small" href="https://wa.me/393290810027?text=Ciao%20Belvedere!%20Il%20Triple%20Bacon%20%C3%A8%20disponibile%20oggi%3F" target="_blank" rel="noopener">Chiedi in locale ↗</a></p></article>
-      <article class="ig-dish"><div class="kicker">N. 2 · Burger</div><h3>Burrata Burger</h3><p class="muted">Manzo 200 g, crudo di Parma, rucola, burrata, maionese al basilico.</p><p class="price-big">€ 11,00</p><button type="button" class="btn small" data-add="Burger menu||Burrata burger">+ Aggiungi</button></article>
-      <article class="ig-dish"><div class="kicker">Dal reel · Burger</div><h3>Porkburger</h3><p class="muted">Manzo, cheddar, bacon, pulled pork, salsa BBQ.</p><p class="price-big">€ 10,50</p><button type="button" class="btn small" data-add="Burger menu||Porkburger">+ Aggiungi</button></article>
-    </div>
-    <div class="reel-grid">
-      <article class="reel-card"><p class="reel-date">Reel · 5 luglio 2026</p><h3>Triple Bacon &amp; Burrata Burger</h3><p>Il reel più visto: tre hamburger, triplo bacon, triplo cheddar e la burrata che cola. Da provare almeno una volta.</p><p><a href="https://www.instagram.com/reel/DaZPlNCIQMz/" target="_blank" rel="noopener">Guarda il reel ↗</a></p></article>
-      <article class="reel-card"><p class="reel-date">Reel · 16 maggio 2026</p><h3>Tramonto, aperitivo e DJ</h3><p>La terrazza al tramonto: lucine accese, cocktail arancioni e musica. L'atmosfera del Belvedere in un reel.</p><p><a href="https://www.instagram.com/reel/DYaZEZ4Ac1z/" target="_blank" rel="noopener">Guarda il reel ↗</a></p></article>
-      <article class="reel-card"><p class="reel-date">Reel · 6 giugno 2026</p><h3>AperiSpritz</h3><p>Bella gente, aperitivi gustosi, relax e sunset: il sabato dalle 18:00, Spritz a 3 € e DJ set in terrazza.</p><p><a href="https://www.instagram.com/reel/DZOUvmFolsZ/" target="_blank" rel="noopener">Guarda il reel ↗</a></p></article>
-      <article class="reel-card"><p class="reel-date">Reel · 20 giugno 2026</p><h3>Porkburger</h3><p>Pulled pork, cheddar e bacon con la colata di salsa: il burger che ha fatto venire l'acquolina in bocca a tutti.</p><p><a href="https://www.instagram.com/reel/DZzzm-7gGMp/" target="_blank" rel="noopener">Guarda il reel ↗</a></p></article>
-    </div>
-    <p style="margin-top:28px"><a class="ig-btn" href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Seguici su Instagram @belvedere_cafe ↗</a></p>
-  </div>
-</section>
-
-<section id="menu" style="background:var(--paper)">
-  <div class="wrap">
-    <div class="kicker">Carta del Belvedere</div>
-    <h2 class="big" style="font-size:clamp(34px,5vw,56px)">IL MENU.<br>TUTTO, CON I PREZZI.</h2>
-    <p class="lede">164 piatti, 20 categorie. Cerca, filtra, aggiungi al carrello e manda l'ordine su WhatsApp. Il locale conferma disponibilità e totale.</p>
-    <input class="search" id="search" placeholder="🔎 Cerca burger, gin, cocktail..." aria-label="Cerca nel menu">
-    <div class="filters" id="filters" role="tablist"></div>
-    <div id="menuContent"></div>
-    <p class="muted">Per informazioni su ingredienti, allergeni e disponibilità dei prodotti, lo staff è a disposizione.</p>
-  </div>
-</section>
-
-
-<section class="alt" id="pizze">
-  <div class="wrap">
-    <div class="kicker">Il forno · Novità</div>
-    <h2 class="big" style="font-size:clamp(34px,5vw,56px)">ARRIVANO LE PIZZE.</h2>
-    <p class="lede">Il forno Cuppone è arrivato al Belvedere.</p>
-    <p class="lede">La sala con la parete verde e l'insegna del Belvedere Café, la veranda con i tavoli in legno e le vetrate: il forno è acceso e le pizze arrivano al Belvedere.</p>
-    <div class="cta-row">
-      <a class="btn" href="tel:+393290810027">📞 Chiama</a>
-      <a class="btn" style="background:#fff;color:var(--orange2);border-color:#fff" href="https://wa.me/393290810027" target="_blank" rel="noopener">💬 WhatsApp</a>
-      <a class="btn ghost" style="color:#fff;border-color:#fff" href="https://www.google.com/maps/search/?api=1&amp;query=Belvedere+Caf%C3%A8+Via+Francesco+Crispi+151+Grotte+AG" target="_blank" rel="noopener">📍 Indicazioni</a>
-    </div>
-    <div class="gallery" style="margin-top:24px">
-      <figure><img loading="lazy" data-img="forno" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Il forno Cuppone"><figcaption>Il forno Cuppone</figcaption></figure>
-      <figure><img loading="lazy" data-img="pizze-sala" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="La sala con l'insegna"><figcaption>La sala con l'insegna</figcaption></figure>
-      <figure><img loading="lazy" data-img="pizze-veranda" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="La veranda di sera"><figcaption>La veranda di sera</figcaption></figure>
-    </div>
-    <div class="card" style="color:var(--ink);margin-top:24px">
-      <h3>Menu pizze</h3>
-      <p>Menu pizze in arrivo: prezzi e gusti saranno pubblicati qui dopo l'inaugurazione</p>
-      <p><a class="btn small" href="https://wa.me/393290810027?text=Ciao%20Belvedere!%20Quando%20sar%C3%A0%20disponibile%20il%20menu%20pizze%3F" target="_blank" rel="noopener">Chiedi il menu pizze su WhatsApp</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="amico" style="background:var(--cream2)">
-  <div class="wrap grid2">
-    <div>
-      <div class="kicker">Porta un amico</div>
-      <h2 class="big" style="font-size:clamp(34px,5vw,52px)">DA SOLI SI MANGIA.<br>INSIEME SI FESTEGGIA.</h2>
-      <p class="lede">Tagliare un tagliere in due è più buono. Invia questo sito a un amico e decidete insieme cosa ordinare.</p>
-      <div class="share-row">
-        <a href="https://wa.me/?text=Andiamo%20al%20Belvedere%20Caf%C3%A9%20a%20Grotte%3F%20Guarda%20il%20menu%3A%20https%3A%2F%2Fpeppemvolpe-oss.github.io%2FBelvedere-Cafe-experience-%2F" target="_blank" rel="noopener">Invita su WhatsApp</a>
-        <button type="button" id="copyLink2">Copia il link</button>
+  <!-- Pizze -->
+  <section class="view" id="view-pizze">
+    <div class="wrap page">
+      <p class="section-label">Belvedere Café</p>
+      <h2 data-i18n="Le pizze sono arrivate">Le pizze sono arrivate</h2>
+      <div class="pizza-hero"><img data-img="forno" alt="Il forno Cuppone" loading="lazy"></div>
+      <p class="lead" data-i18n="Il forno Cuppone è stato inaugurato l'8 dicembre 2026.">Il forno Cuppone è stato inaugurato l'8 dicembre 2026.</p>
+      <p><span class="coming" data-i18n="Menu pizze in arrivo">Menu pizze in arrivo</span></p>
+      <p><a class="btn" href="https://wa.me/393290810027?text=Buongiorno%2C%20vorrei%20sapere%20le%20novit%C3%A0%20sulle%20pizze%20del%20Belvedere%20Caf%C3%A9." data-i18n="Chiedi le novità su WhatsApp">Chiedi le novità su WhatsApp</a></p>
+      <div class="pizza-photos">
+        <img data-img="pizze-sala" alt="La sala pizze" loading="lazy">
+        <img data-img="pizze-veranda" alt="La veranda" loading="lazy">
       </div>
     </div>
-    <div class="qrbox">
-      <div class="kicker">Inquadra e apri il menu</div>
-      <img src="assets/qr-menu.svg" alt="QR code per aprire il sito del Belvedere Café">
-      <p><a href="qr.html">Pagina QR per i tavoli ↗</a></p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="gallery">
-  <div class="wrap">
-    <div class="kicker">Un assaggio di atmosfera</div>
-    <h2 class="big" style="font-size:clamp(34px,5vw,56px)">CI VEDIAMO<br>AL BELVEDERE.</h2>
-    <div class="gallery" style="margin-top:24px">
-      <figure><img loading="lazy" data-img="sala" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Sala del Belvedere Café"><figcaption>La sala</figcaption></figure>
-      <figure><img loading="lazy" data-img="cocktail" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Cocktail"><figcaption>L'aperitivo</figcaption></figure>
-      <figure><img loading="lazy" data-img="tagliere" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Tagliere di salumi e formaggi"><figcaption>Il tagliere da condividere</figcaption></figure>
+  <!-- Eventi -->
+  <section class="view" id="view-eventi">
+    <div class="wrap page">
+      <p class="section-label">Belvedere Café</p>
+      <h2 data-i18n="Eventi">Eventi</h2>
+      <div class="events">
+        <article class="event-card">
+          <img data-img="cocktail" alt="AperiSpritz" loading="lazy">
+          <div class="event-body">
+            <h3>AperiSpritz</h3>
+            <p class="event-when" data-i18n="Ogni sabato · ore 18:00">Ogni sabato · ore 18:00</p>
+            <p data-i18n="L'aperitivo del sabato, con vista.">L'aperitivo del sabato, con vista.</p>
+            <p class="event-price" data-i18n="Spritz 3 €">Spritz 3 €</p>
+          </div>
+        </article>
+        <article class="event-card">
+          <img data-img="sala" alt="Venerdì Della Montagna" loading="lazy">
+          <div class="event-body">
+            <h3>Venerdì Della Montagna</h3>
+            <p class="event-when" data-i18n="Ogni venerdì sera">Ogni venerdì sera</p>
+            <p data-i18n="La serata del venerdì al Belvedere.">La serata del venerdì al Belvedere.</p>
+          </div>
+        </article>
+      </div>
+      <p class="event-note"><span data-i18n="Segui le serate su Instagram">Segui le serate su Instagram</span> — <a href="https://www.instagram.com/belvedere_cafe/">@belvedere_cafe</a></p>
     </div>
-    <p style="margin-top:24px">⭐ <strong>Sluurpy 3,9/5</strong> · 943 voti · <strong>Restaurant Guru: #1 di 11 caffè a Grotte</strong></p>
-  </div>
-</section>
+  </section>
 
-<section class="alt" id="feste">
-  <div class="wrap grid2">
-    <div>
-      <div class="kicker">Feste private</div>
-      <h2 class="big" style="font-size:clamp(34px,5vw,52px);color:#fff">TU PORTA IL MOTIVO.<br>AL RESTO PENSIAMO NOI.</h2>
-      <p class="lede">Compleanni, diciottesimi, battesimi, comunioni, cresime, lauree, anniversari, feste aziendali e ricevimenti. Per i più piccoli, animazione e gonfiabili direttamente in struttura.</p>
-      <p>🎈 Animazione &nbsp; 🏰 Gonfiabili &nbsp; 🎂 Festa di compleanno</p>
+  <!-- Gallery -->
+  <section class="view" id="view-gallery">
+    <div class="wrap page">
+      <p class="section-label">Belvedere Café</p>
+      <h2 data-i18n="Gallery">Gallery</h2>
+      <p class="lead" data-i18n="Il locale">Il locale</p>
+      <div class="gallery" id="gallery-grid"></div>
     </div>
-    <form class="card" style="color:var(--ink)" id="eventForm">
-      <div class="kicker">Prepara la richiesta</div>
-      <label>Nome e cognome<input name="nome" required placeholder="Il tuo nome"></label>
-      <label>Tipo di evento<select name="tipo"><option value="Compleanno / 18°">Compleanno / 18°</option><option value="Festa di compleanno per bambini">Festa di compleanno per bambini</option><option value="Battesimo">Battesimo</option><option value="Comunione / Cresima">Comunione / Cresima</option><option value="Laurea">Laurea</option><option value="Matrimonio">Matrimonio</option><option value="Anniversario">Anniversario</option><option value="Evento aziendale">Evento aziendale</option><option value="Serata rustica / cena del giovedì">Serata rustica / cena del giovedì</option><option value="Serata con DJ / musica">Serata con DJ / musica</option><option value="Altro">Altro</option></select></label>
-      <label>Data desiderata<select name="data" id="eventDate"></select></label>
-      <label>Numero invitati<input name="ospiti" type="number" min="1" placeholder="Es. 40"></label>
-      <label>Dettagli<textarea name="dettagli" placeholder="Orario, richieste, idea della festa..."></textarea></label>
-      <button class="btn" type="submit">Continua su WhatsApp ↗</button>
-    </form>
-  </div>
-</section>
+  </section>
 
-<section id="prenota">
-  <div class="wrap grid2">
-    <form class="card" id="bookingForm">
-      <div class="kicker">Prenota un tavolo</div>
-      <h2>Prenota un tavolo</h2>
-      <label>Nome<input name="nome" required placeholder="Il tuo nome"></label>
-      <label>Data<select name="data" id="bookingDate" required></select></label>
-      <label>Ora<select name="ora" id="bookingTime" required></select></label>
-      <p class="field-error" id="bookingClosedNote" hidden>Il locale è chiuso in questo giorno, scegli un altro giorno.</p>
-      <label>Persone<input name="persone" type="number" min="1" value="2" required></label>
-      <label>Telefono<input name="telefono" type="tel" placeholder="+39 ..."></label>
-      <label>Dettagli<textarea name="dettagli" placeholder="Occasione, richieste..."></textarea></label>
-      <button class="btn" type="submit">Prenota via WhatsApp ↗</button>
-    </form>
-    <div id="orari">
-      <div class="kicker">Orari · Ci trovi a Grotte</div>
-      <h2 class="big" style="font-size:clamp(34px,5vw,52px)">QUANDO<br>SIAMO APERTI.</h2>
-      <p class="muted">Orari indicativi, conferma telefonica: <a href="tel:+393290810027">+39 329 081 0027</a></p>
-      <table class="hours" id="hoursTable"></table>
-      <p style="margin-top:16px"><strong>Via Francesco Crispi, 151 — 92020 Grotte (AG)</strong><br>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Belvedere+Caf%C3%A8+Via+Francesco+Crispi+151+Grotte+AG" target="_blank" rel="noopener">Indicazioni stradali ↗</a> ·
-      <a href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Instagram @belvedere_cafe</a></p>
-      <iframe title="Mappa Belvedere Café" src="https://www.google.com/maps?q=Belvedere%20Caf%C3%A8%20Via%20Francesco%20Crispi%20151%20Grotte%20AG&amp;output=embed" style="width:100%;height:260px;border:3px solid var(--ink);border-radius:18px" loading="lazy"></iframe>
+  <!-- Contatti -->
+  <section class="view" id="view-contatti">
+    <div class="wrap page">
+      <p class="section-label">Belvedere Café</p>
+      <h2 data-i18n="Contatti">Contatti</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 data-i18n="Dove siamo">Dove siamo</h3>
+          <p>Via Francesco Crispi 151<br>92020 Grotte (AG)</p>
+          <p><span data-i18n="Telefono">Telefono</span>: <a href="tel:+393290810027">+39 329 081 0027</a></p>
+          <p><span data-i18n="Per feste e prenotazioni: Peppe">Per feste e prenotazioni: Peppe</span> — <a href="tel:+393487817925">+39 348 781 7925</a></p>
+          <p>Instagram: <a href="https://www.instagram.com/belvedere_cafe/">@belvedere_cafe</a></p>
+          <div class="contact-actions">
+            <a class="btn" href="tel:+393290810027" data-i18n="Chiamaci">Chiamaci</a>
+            <a class="btn btn-ghost" href="https://wa.me/393290810027" data-i18n="Scrivici">Scrivici</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Belvedere+Caf%C3%A8+Via+Francesco+Crispi+151+Grotte+AG" data-i18n="Apri in Maps">Apri in Maps</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3 data-i18n="Orari">Orari</h3>
+          <table class="hours" id="hours-table">
+            <tr data-day="lun"><td data-i18n="Lunedì">Lunedì</td><td data-i18n="Chiuso">Chiuso</td></tr>
+            <tr data-day="mar"><td data-i18n="Martedì">Martedì</td><td>06:30 – 13:00</td></tr>
+            <tr data-day="mer"><td data-i18n="Mercoledì">Mercoledì</td><td>06:30 – 01:45</td></tr>
+            <tr data-day="gio"><td data-i18n="Giovedì">Giovedì</td><td>06:30 – 01:45</td></tr>
+            <tr data-day="ven"><td data-i18n="Venerdì">Venerdì</td><td>06:30 – 01:45</td></tr>
+            <tr data-day="sab"><td data-i18n="Sabato">Sabato</td><td>06:30 – 01:45</td></tr>
+            <tr data-day="dom"><td data-i18n="Domenica">Domenica</td><td>06:30 – 01:45</td></tr>
+          </table>
+          <p class="fine" data-i18n="Orari indicativi">Orari indicativi</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="contatti" style="background:var(--paper)">
-  <div class="wrap grid2">
-    <div>
-      <div class="kicker">Creato da Peppe</div>
-      <h2 class="big" style="font-size:clamp(32px,5vw,48px)">VUOI UN SITO<br>COSÌ PER LA TUA ATTIVITÀ?</h2>
-      <p class="lede">Questo sito è stato realizzato da Giuseppe Volpe per il Belvedere Café. Se hai un locale, un negozio o un'attività a Grotte e in Sicilia, scrivigli.</p>
-      <p><a class="btn" href="https://wa.me/393487817925?text=Ciao%20Peppe!%20Ho%20visto%20il%20sito%20del%20Belvedere%20Caf%C3%A9%20e%20vorrei%20informazioni%20per%20realizzare%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0." target="_blank" rel="noopener">Scrivi a Peppe su WhatsApp ↗</a></p>
-    </div>
-    <form class="card" id="creatorContactForm">
-      <div class="kicker">Parliamo del tuo progetto</div>
-      <h3>Richiedi informazioni</h3>
-      <label>Nome<input name="nome" required maxlength="100" placeholder="Il tuo nome"></label>
-      <label>Attività o azienda<input name="attivita" maxlength="120" placeholder="Nome della tua attività"></label>
-      <label>Come posso aiutarti?<select name="richiesta"><option value="Vorrei un sito web come questo">Vorrei un sito web come questo</option><option value="Vorrei rinnovare il mio sito">Vorrei rinnovare il mio sito</option><option value="Vorrei un sito per il mio locale">Vorrei un sito per il mio locale</option><option value="Vorrei informazioni e un preventivo">Vorrei informazioni e un preventivo</option><option value="Altro progetto">Altro progetto</option></select></label>
-      <label>Raccontami la tua idea<textarea name="messaggio" placeholder="Raccontami la tua idea..."></textarea></label>
-      <button class="btn" type="submit">Invia su WhatsApp ↗</button>
-    </form>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p><strong>Belvedere Café</strong> · Via Francesco Crispi 151, 92020 Grotte (AG) · <a href="tel:+393290810027">+39 329 081 0027</a> · <a href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Instagram</a></p>
-    <p><a class="ig-btn" href="https://www.instagram.com/belvedere_cafe/" target="_blank" rel="noopener">Seguici su Instagram @belvedere_cafe ↗</a></p>
-    <p class="muted">© <span id="year"></span> Belvedere Café · <span data-i18n="Sito realizzato da Giuseppe Volpe">Sito realizzato da Giuseppe Volpe</span></p>
-  </div>
+  <p class="f-name">Belvedere Café</p>
+  <p>Via Francesco Crispi 151, 92020 Grotte (AG) · +39 329 081 0027</p>
 </footer>
 
-<nav class="stickybar" aria-label="Azioni rapide">
-  <a href="tel:+393290810027">📞 Chiama</a>
-  <a href="https://wa.me/393290810027" target="_blank" rel="noopener">💬 WhatsApp</a>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=Belvedere+Caf%C3%A8+Via+Francesco+Crispi+151+Grotte+AG" target="_blank" rel="noopener">📍 Indicazioni</a>
-  <a href="#menu" class="hot" id="cartOpenMobile">🛒 Ordine (<span id="cartCountMobile">0</span>)</a>
-</nav>
-
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="cartDrawer" aria-label="Carrello">
-  <h2>Il tuo ordine</h2>
-  <ol class="steps" id="orderSteps" aria-label="Procedimento d'ordine">
-    <li data-step="1" class="active">1 · Carrello</li>
-    <li data-step="2">2 · I tuoi dati</li>
-    <li data-step="3">3 · Conferma</li>
-  </ol>
 
-  <div class="order-step" id="step1">
-    <div id="cartBody"></div>
-    <p class="cart-total-row" id="cartTotalRow"><strong>Totale</strong><strong id="cartTotal">€ 0,00</strong></p>
-    <p><button type="button" class="btn" id="toStep2">Continua: i tuoi dati →</button></p>
-    <p><button type="button" class="btn ghost" id="cartClose">Chiudi</button></p>
+<!-- Carrello -->
+<aside class="panel" id="panel-cart" role="dialog" aria-label="Carrello">
+  <div class="panel-head">
+    <h2 data-i18n="Carrello">Carrello</h2>
+    <button type="button" class="panel-close" aria-label="Chiudi">×</button>
   </div>
-
-  <div class="order-step" id="step2" hidden>
-    <p class="closed-note" id="closedNote" hidden>Il locale è chiuso ora, scegli un orario di apertura.</p>
-    <label for="orderName">Nome e cognome *</label>
-    <input id="orderName" placeholder="Il tuo nome" autocomplete="name">
-    <p class="field-error" id="nameError" hidden>Scrivi il tuo nome per continuare.</p>
-    <label for="orderMode">Modalità</label>
-    <select id="orderMode"><option value="Ritiro al banco">Ritiro al banco</option><option value="Asporto">Asporto</option><option value="Da consumare al tavolo">Da consumare al tavolo</option></select>
-    <label for="orderTime">Ora desiderata</label>
-    <select id="orderTime"></select>
-    <label for="orderNotes">Dettagli</label>
-    <textarea id="orderNotes" placeholder="Note, allergie, richieste..."></textarea>
-    <p><button type="button" class="btn" id="toStep3">Continua: riepilogo →</button></p>
-    <p><button type="button" class="btn ghost" id="backToStep1">← Torna al carrello</button></p>
-    <p class="muted order-note">Gli ordini via WhatsApp non sono pagamenti online: il locale conferma disponibilità e totale.</p>
+  <div class="panel-body">
+    <p class="empty" id="cart-empty" data-i18n="Il carrello è vuoto">Il carrello è vuoto</p>
+    <ul class="cart-list" id="cart-list"></ul>
+    <div class="field">
+      <label for="order-name" data-i18n="Il tuo nome">Il tuo nome</label>
+      <input id="order-name" type="text" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="order-pickup" data-i18n="Come vuoi ritirare">Come vuoi ritirare</label>
+      <select id="order-pickup">
+        <option data-i18n="Ritiro al banco">Ritiro al banco</option>
+        <option data-i18n="Asporto">Asporto</option>
+        <option data-i18n="Da consumare al tavolo">Da consumare al tavolo</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="order-notes" data-i18n="Note, allergie, richieste...">Note, allergie, richieste...</label>
+      <textarea id="order-notes"></textarea>
+    </div>
+    <p class="form-error" id="order-error" hidden></p>
   </div>
-
-  <div class="order-step" id="step3" hidden>
-    <h3>Controlla e invia</h3>
-    <p class="muted">Questo è il messaggio che verrà inviato su WhatsApp al Belvedere Café:</p>
-    <div class="preview-box" id="orderPreview"></div>
-    <p><button type="button" class="btn" id="orderSend">Invia su WhatsApp ↗</button></p>
-    <p><button type="button" class="btn ghost" id="backToStep2">← Modifica dati</button></p>
-  </div>
-
-  <div class="order-step" id="stepSent" hidden>
-    <h3>Ordine pronto da inviare su WhatsApp</h3>
-    <p>Si è aperta WhatsApp con il messaggio del tuo ordine. Controlla il messaggio e premi invio in WhatsApp per confermare l'ordine al locale.</p>
-    <p class="muted">Il carrello resta salvato finché non confermi l'invio qui sotto.</p>
-    <p><button type="button" class="btn" id="confirmSent">Ho inviato l'ordine ✓</button></p>
-    <p><button type="button" class="btn ghost" id="keepCart">Torna al carrello</button></p>
+  <div class="panel-foot">
+    <p class="total-row"><span data-i18n="Totale">Totale</span><span id="cart-total">€ 0,00</span></p>
+    <button type="button" class="btn btn-accent btn-block" id="send-order" data-i18n="Invia l'ordine su WhatsApp">Invia l'ordine su WhatsApp</button>
+    <p style="text-align:center;margin-top:12px"><button type="button" class="link-quiet" id="clear-cart" data-i18n="Svuota">Svuota</button></p>
   </div>
 </aside>
-<div class="toast" id="toast" role="status"></div>
 
+<!-- Prenotazione -->
+<aside class="panel" id="panel-booking" role="dialog" aria-label="Prenota un tavolo">
+  <div class="panel-head">
+    <h2 data-i18n="Prenota un tavolo">Prenota un tavolo</h2>
+    <button type="button" class="panel-close" aria-label="Chiudi">×</button>
+  </div>
+  <div class="panel-body">
+    <p class="form-error" id="book-error" hidden></p>
+    <div class="field">
+      <label for="book-name" data-i18n="Il tuo nome">Il tuo nome</label>
+      <input id="book-name" type="text" autocomplete="name">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="book-date" data-i18n="Data">Data</label>
+        <input id="book-date" type="date">
+      </div>
+      <div class="field">
+        <label for="book-time" data-i18n="Ora">Ora</label>
+        <input id="book-time" type="time">
+      </div>
+    </div>
+    <div class="field">
+      <label for="book-guests" data-i18n="Persone">Persone</label>
+      <input id="book-guests" type="number" min="1" max="20" value="2">
+    </div>
+    <div class="field">
+      <label for="book-notes" data-i18n="Note, allergie, richieste...">Note, allergie, richieste...</label>
+      <textarea id="book-notes"></textarea>
+    </div>
+  </div>
+  <div class="panel-foot">
+    <button type="button" class="btn btn-accent btn-block" id="send-booking" data-i18n="Invia la prenotazione su WhatsApp">Invia la prenotazione su WhatsApp</button>
+  </div>
+</aside>
+
+<noscript><p style="text-align:center;padding:20px">Per menu, ordini e prenotazioni serve JavaScript.</p></noscript>
 <script src="assets/js/images.js"></script>
 <script src="assets/js/translations.js"></script>
 <script src="assets/js/app.js"></script>
