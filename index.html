@@ -261,7 +261,7 @@
       <div class="kicker">Prepara la richiesta</div>
       <label>Nome e cognome<input name="nome" required placeholder="Il tuo nome"></label>
       <label>Tipo di evento<select name="tipo"><option value="Compleanno / 18°">Compleanno / 18°</option><option value="Festa di compleanno per bambini">Festa di compleanno per bambini</option><option value="Battesimo">Battesimo</option><option value="Comunione / Cresima">Comunione / Cresima</option><option value="Laurea">Laurea</option><option value="Matrimonio">Matrimonio</option><option value="Anniversario">Anniversario</option><option value="Evento aziendale">Evento aziendale</option><option value="Serata rustica / cena del giovedì">Serata rustica / cena del giovedì</option><option value="Serata con DJ / musica">Serata con DJ / musica</option><option value="Altro">Altro</option></select></label>
-      <label>Data desiderata<input name="data" type="date"></label>
+      <label>Data desiderata<select name="data" id="eventDate"></select></label>
       <label>Numero invitati<input name="ospiti" type="number" min="1" placeholder="Es. 40"></label>
       <label>Dettagli<textarea name="dettagli" placeholder="Orario, richieste, idea della festa..."></textarea></label>
       <button class="btn" type="submit">Continua su WhatsApp ↗</button>
@@ -275,8 +275,9 @@
       <div class="kicker">Prenota un tavolo</div>
       <h2>Prenota un tavolo</h2>
       <label>Nome<input name="nome" required placeholder="Il tuo nome"></label>
-      <label>Data<input name="data" type="date" required></label>
-      <label>Ora<input name="ora" type="time" required></label>
+      <label>Data<select name="data" id="bookingDate" required></select></label>
+      <label>Ora<select name="ora" id="bookingTime" required></select></label>
+      <p class="field-error" id="bookingClosedNote" hidden>Il locale è chiuso in questo giorno, scegli un altro giorno.</p>
       <label>Persone<input name="persone" type="number" min="1" value="2" required></label>
       <label>Telefono<input name="telefono" type="tel" placeholder="+39 ..."></label>
       <label>Dettagli<textarea name="dettagli" placeholder="Occasione, richieste..."></textarea></label>

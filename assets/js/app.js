@@ -324,11 +324,122 @@ function buildTimeSlots() {
   }
   sel.innerHTML = opts.map(o => '<option value="' + o.value + '"' + (o.disabled ? ' disabled' : '') + '>' + o.label + '</option>').join('');
   const firstEnabled = opts.find(o => !o.disabled);
-  if (firstEnabled) sel.value = isOpen ? 'Il prima possibile' : firstEnabled.value;
+  if (firstEnabled) { sel.value = firstEnabled.value; }
+  else {
+    // Giorno aperto ma senza più slot futuri (es. oggi dopo la chiusura):
+    // nessun orario selezionabile, avviso e invio bloccato finché non si
+    // sceglie un altro giorno.
+    sel.innerHTML = '<option value="">' + tr('Chiuso') + '</option>';
+    sel.value = ''; sel.disabled = true;
+    if (note) note.hidden = false;
+  }
+}
+
+function isoDate(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function dateOptionLabel(d, markClosed) {
+  const label = d.toLocaleDateString(LANG_LOCALE[siteLang] || 'it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  const closed = markClosed && CONFIG && !CONFIG.hours.week[DAY_KEYS[d.getDay()]];
+  return closed ? label + ' (' + tr('Chiuso') + ')' : label;
+}
+function formatDateValue(iso) {
+  if (!iso) return tr('Da definire');
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(LANG_LOCALE[siteLang] || 'it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+function buildBookingDate() {
+  const sel = $('#bookingDate'); if (!sel || !CONFIG) return;
+  const prev = sel.value;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let firstOpen = null;
+  sel.innerHTML = '';
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(today); d.setDate(d.getDate() + i);
+    const iso = isoDate(d);
+    const iv = CONFIG.hours.week[DAY_KEYS[d.getDay()]];
+    const open = !!iv;
+    if (open && !firstOpen) {
+      // Oggi vale solo se resta almeno uno slot futuro, altrimenti si
+      // pre-seleziona il primo giorno successivo con slot disponibili.
+      if (i > 0) { firstOpen = iso; }
+      else {
+        const [o, c] = iv[iv.length - 1];
+        const [ch, cm] = c.split(':').map(Number);
+        const closeDate = new Date(d); closeDate.setHours(ch, cm, 0, 0);
+        if (toMin(c) <= toMin(o)) closeDate.setDate(closeDate.getDate() + 1);
+        if (closeDate > new Date()) firstOpen = iso;
+      }
+    }
+    const opt = document.createElement('option');
+    opt.value = iso; opt.textContent = dateOptionLabel(d, true);
+    sel.appendChild(opt);
+  }
+  sel.value = (prev && sel.querySelector('option[value="' + prev + '"]')) ? prev : (firstOpen || sel.options[0].value);
+  buildBookingTime();
+}
+function buildBookingTime() {
+  const dateSel = $('#bookingDate'), sel = $('#bookingTime'), note = $('#bookingClosedNote');
+  if (!dateSel || !sel || !CONFIG) return;
+  const [y, m, d] = dateSel.value.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  const intervals = CONFIG.hours.week[DAY_KEYS[date.getDay()]];
+  if (!intervals) {
+    sel.innerHTML = '<option value="">' + tr('Chiuso') + '</option>';
+    sel.value = ''; sel.disabled = true;
+    if (note) note.hidden = false;
+    return;
+  }
+  if (note) note.hidden = true;
+  sel.disabled = false;
+  const now = new Date();
+  const isToday = isoDate(date) === isoDate(now);
+  const opts = [];
+  for (const [o, c] of intervals) {
+    const [oh, om] = o.split(':').map(Number);
+    const [ch, cm] = c.split(':').map(Number);
+    const open = new Date(date); open.setHours(oh, om, 0, 0);
+    const close = new Date(date); close.setHours(ch, cm, 0, 0);
+    if (close <= open) close.setDate(close.getDate() + 1);
+    const t = new Date(open);
+    while (t < close) {
+      const hh = String(t.getHours()).padStart(2, '0');
+      const mm = String(t.getMinutes()).padStart(2, '0');
+      opts.push({ value: hh + ':' + mm, label: hh + ':' + mm, disabled: isToday && t <= now });
+      t.setMinutes(t.getMinutes() + 30);
+    }
+  }
+  sel.innerHTML = opts.map(o => '<option value="' + o.value + '"' + (o.disabled ? ' disabled' : '') + '>' + o.label + '</option>').join('');
+  const firstEnabled = opts.find(o => !o.disabled);
+  if (firstEnabled) { sel.value = firstEnabled.value; }
+  else {
+    // Giorno aperto ma senza più slot futuri (es. oggi dopo la chiusura):
+    // nessun orario selezionabile, avviso e invio bloccato finché non si
+    // sceglie un altro giorno.
+    sel.innerHTML = '<option value="">' + tr('Chiuso') + '</option>';
+    sel.value = ''; sel.disabled = true;
+    if (note) note.hidden = false;
+  }
+}
+function buildEventDate() {
+  const sel = $('#eventDate'); if (!sel) return;
+  const prev = sel.value;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  sel.innerHTML = '';
+  const def = document.createElement('option');
+  def.value = ''; def.textContent = tr('Da definire');
+  sel.appendChild(def);
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(today); d.setDate(d.getDate() + i);
+    const opt = document.createElement('option');
+    opt.value = isoDate(d); opt.textContent = dateOptionLabel(d, false);
+    sel.appendChild(opt);
+  }
+  sel.value = (prev && sel.querySelector('option[value="' + prev + '"]')) ? prev : '';
 }
 
 const origTexts = new WeakMap();
-const SKIP_I18N = '#menuContent,#filters,#hoursTable,#cartBody,#cartTotalRow,#orderPreview,#countdown,#nextThursday,#openBadgeText,#toast,#cartCount,#cartCountMobile,#siteLanguage';
+const SKIP_I18N = '#menuContent,#filters,#hoursTable,#cartBody,#cartTotalRow,#orderPreview,#countdown,#nextThursday,#openBadgeText,#toast,#cartCount,#cartCountMobile,#siteLanguage,#bookingDate,#bookingTime,#eventDate,#orderTime';
 function translateTextNode(node) {
   const parent = node.parentElement;
   if (!parent) return;
@@ -348,10 +459,12 @@ function translateTextNode(node) {
 }
 function translateAttr(el, attr) {
   const dk = 'data-orig-' + attr;
-  if (!el.hasAttribute(dk)) el.setAttribute(dk, el.getAttribute(attr));
+  if (!el.hasAttribute(dk)) el.setAttribute(dk, el.getAttribute(attr) || '');
   const orig = el.getAttribute(dk);
-  const t = tr(orig);
-  if (t !== orig) el.setAttribute(attr, t);
+  // Va scritto sempre, anche quando la traduzione coincide con l'originale:
+  // tornando a IT, tr(orig) === orig e senza questa riga il placeholder
+  // resterebbe nella lingua precedente (es. tedesco) per sempre.
+  el.setAttribute(attr, tr(orig));
 }
 function applyLanguage(lang) {
   if (!['it', 'en', 'fr', 'de'].includes(lang)) lang = 'it';
@@ -371,6 +484,7 @@ function applyLanguage(lang) {
   const search = $('#search');
   if (search) search.placeholder = tr('🔎 Cerca burger, gin, cocktail...');
   renderFilters(); renderMenu(); renderHours(); renderNextThursday(); renderCountdown(); renderOpenBadge(); updateCartUI();
+  if (CONFIG) { buildBookingDate(); buildEventDate(); buildTimeSlots(); }
   if (orderStep === 3) renderPreview();
   try { localStorage.setItem('belvedere-language', lang); } catch (e) {}
   const picker = $('#siteLanguage'); if (picker) picker.value = lang;
@@ -409,7 +523,7 @@ async function init() {
     return;
   }
   renderHours(); renderOpenBadge(); renderNextThursday(); renderCountdown();
-  renderFilters(); renderMenu(); updateCartUI();
+  renderFilters(); renderMenu(); updateCartUI(); buildBookingDate(); buildEventDate();
   $('#year').textContent = new Date().getFullYear();
   const search = $('#search'); if (search) search.addEventListener('input', renderMenu);
   document.addEventListener('click', e => {
@@ -440,18 +554,32 @@ async function init() {
   $('#bookingForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
+    const dateSel = $('#bookingDate');
+    if (dateSel && CONFIG && f.get('data') && !CONFIG.hours.week[DAY_KEYS[new Date(f.get('data') + 'T12:00:00').getDay()]]) {
+      const note = $('#bookingClosedNote'); if (note) note.hidden = false;
+      dateSel.focus();
+      return;
+    }
+    const timeSel = $('#bookingTime');
+    if (timeSel && (timeSel.disabled || !f.get('ora'))) {
+      const note = $('#bookingClosedNote'); if (note) note.hidden = false;
+      timeSel.focus();
+      return;
+    }
     const text = [tr('Ciao Belvedere Café! Vorrei prenotare un tavolo.'), '',
-      tr('Nome:') + ' ' + (f.get('nome') || ''), tr('Data:') + ' ' + (f.get('data') || tr('Da definire')),
+      tr('Nome:') + ' ' + (f.get('nome') || ''), tr('Data:') + ' ' + formatDateValue(f.get('data') || ''),
       tr('Ora:') + ' ' + (f.get('ora') || ''), tr('Persone:') + ' ' + (f.get('persone') || ''),
       tr('Telefono:') + ' ' + (f.get('telefono') || '—'), tr('Dettagli:') + ' ' + (f.get('dettagli') || '—')].join('\n');
     window.open(waLink(CONFIG.venue.whatsapp, text), '_blank', 'noopener');
   });
+  const bookingDateSel = $('#bookingDate');
+  if (bookingDateSel) bookingDateSel.addEventListener('change', buildBookingTime);
   $('#eventForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
     const text = [tr('Ciao Belvedere Café! Vorrei informazioni per organizzare un evento.'), '',
       tr('Nome:') + ' ' + (f.get('nome') || ''), tr('Tipo:') + ' ' + tr(f.get('tipo') || ''),
-      tr('Data:') + ' ' + (f.get('data') || tr('Da definire')), tr('Invitati:') + ' ' + (f.get('ospiti') || tr('Da definire')),
+      tr('Data:') + ' ' + formatDateValue(f.get('data') || ''), tr('Invitati:') + ' ' + (f.get('ospiti') || tr('Da definire')),
       tr('Dettagli:') + ' ' + (f.get('dettagli') || tr('Nessun dettaglio aggiuntivo'))].join('\n');
     window.open(waLink(CONFIG.venue.whatsapp, text), '_blank', 'noopener');
   });

@@ -1499,6 +1499,11 @@ const OFFLINE_TRANSLATIONS = {
   "L’établissement est fermé, choisissez un horaire d’ouverture.",
   "Das Lokal ist jetzt geschlossen, wähle bitte eine Öffnungszeit."
  ],
+ "Il locale è chiuso in questo giorno, scegli un altro giorno.": [
+  "The venue is closed on this day, please choose another day.",
+  "Le lieu est fermé ce jour-là, choisissez un autre jour.",
+  "Das Lokal ist an diesem Tag geschlossen, bitte wähle einen anderen Tag."
+ ],
  "Nome e cognome *": [
   "Full name *",
   "Nom et prénom *",
