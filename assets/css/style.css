@@ -168,3 +168,6 @@ section.night .muted{color:#cbb69e}
   .steps li{font-size:12px}
   .cart-item-top strong{font-size:17px}
 }
+
+/* Le Pizze: didascalie scure sulle foto, la sezione è verde scuro */
+#pizze figcaption{color:var(--ink)}

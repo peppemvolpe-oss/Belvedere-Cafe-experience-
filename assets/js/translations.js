@@ -1978,7 +1978,77 @@ const OFFLINE_TRANSLATIONS = {
   "hour",
   "heure",
   "Stunde"
- ]
+ ],
+ "Le Pizze": [
+  "Pizza",
+  "Les Pizzas",
+  "Pizza"
+ ],
+ "🍕 Inaugurazione forno stasera": [
+  "🍕 Oven opening tonight",
+  "🍕 Inauguration du four ce soir",
+  "🍕 Ofen-Einweihung heute Abend"
+ ],
+ "🍕 INAUGURAZIONE FORNO STASERA • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRAZZA AL TRAMONTO • FESTE PRIVATE • GROTTE • SICILIA •": [
+  "🍕 OVEN OPENING TONIGHT • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • SUNSET TERRACE • PRIVATE PARTIES • GROTTE • SICILY •",
+  "🍕 INAUGURATION DU FOUR CE SOIR • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRASSE AU COUCHER DU SOLEIL • FÊTES PRIVÉES • GROTTE • SICILE •",
+  "🍕 OFEN-EINWEIHUNG HEUTE ABEND • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRASSE BEI SONNENUNTERGANG • PRIVATE FEIERN • GROTTE • SIZILIEN •"
+ ],
+ "Il forno · Novità": [
+  "The oven · New",
+  "Le four · Nouveauté",
+  "Der Ofen · Neu"
+ ],
+ "ARRIVANO LE PIZZE.": [
+  "PIZZAS ARE COMING.",
+  "LES PIZZAS ARRIVENT.",
+  "DIE PIZZEN KOMMEN."
+ ],
+ "Stasera, 8 dicembre 2026, inauguriamo il nostro forno Cuppone.": [
+  "Tonight, 8 December 2026, we open our Cuppone oven.",
+  "Ce soir, le 8 décembre 2026, nous inaugurons notre four Cuppone.",
+  "Heute Abend, am 8. Dezember 2026, weihen wir unseren Cuppone-Ofen ein."
+ ],
+ "La sala con la parete verde e l'insegna del Belvedere Café, la veranda con i tavoli in legno e le vetrate: il forno è acceso e le pizze arrivano al Belvedere.": [
+  "The dining room with the green wall and the Belvedere Café sign, the veranda with wooden tables and glass windows: the oven is on and pizzas are coming to Belvedere.",
+  "La salle au mur vert et à l'enseigne Belvedere Café, la véranda avec ses tables en bois et ses baies vitrées : le four est allumé et les pizzas arrivent au Belvedere.",
+  "Der Saal mit der grünen Wand und dem Belvedere-Café-Schild, die Veranda mit Holztischen und Glasfenstern: Der Ofen ist an und die Pizzen kommen ins Belvedere."
+ ],
+ "Vieni stasera all'inaugurazione": [
+  "Come tonight to the opening",
+  "Venez ce soir à l'inauguration",
+  "Komm heute Abend zur Einweihung"
+ ],
+ "Menu pizze": [
+  "Pizza menu",
+  "Menu des pizzas",
+  "Pizza-Menü"
+ ],
+ "Menu pizze in arrivo: prezzi e gusti saranno pubblicati qui dopo l'inaugurazione": [
+  "Pizza menu coming soon: prices and flavours will appear here after the opening",
+  "Menu des pizzas à venir : les prix et les saveurs seront publiés ici après l'inauguration",
+  "Pizza-Menü in Kürze: Preise und Sorten werden hier nach der Einweihung veröffentlicht"
+ ],
+ "Chiedi il menu pizze su WhatsApp": [
+  "Ask for the pizza menu on WhatsApp",
+  "Demandez le menu des pizzas sur WhatsApp",
+  "Frag das Pizza-Menü auf WhatsApp an"
+ ],
+ "Il forno Cuppone": [
+  "The Cuppone oven",
+  "Le four Cuppone",
+  "Der Cuppone-Ofen"
+ ],
+ "La sala con l'insegna": [
+  "The dining room with the sign",
+  "La salle avec l'enseigne",
+  "Der Saal mit dem Schild"
+ ],
+ "La veranda di sera": [
+  "The veranda in the evening",
+  "La véranda le soir",
+  "Die Veranda am Abend"
+ ],
 };
 const categoryTranslations = {
  "Tutto": [
