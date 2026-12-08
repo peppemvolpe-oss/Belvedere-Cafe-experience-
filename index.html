@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Belvedere Café — Grotte | Vieni affamato, esci felice</title>
 <meta name="description" content="Belvedere Café a Grotte: terrazza al tramonto, AperiSpritz il sabato, DJ set, burger, panini, smashburger, pinse, cocktail e gin. Ordina o prenota un tavolo via WhatsApp. Via Francesco Crispi 151, Grotte (AG).">
-<meta name="author" content="Giuseppe Volpe">
 <meta name="theme-color" content="#ff6b2c">
+<meta name="author" content="Giuseppe Volpe">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Belvedere Café — Vieni affamato, esci felice">
 <meta property="og:description" content="Il gusto di stare insieme. Burger, cocktail, gin e feste private nel cuore di Grotte.">
@@ -27,7 +27,7 @@
       <a href="#terrazza">Terrazza</a><a href="#aperispritz">AperiSpritz</a><a href="#settimana">La settimana</a><a href="#panino">Il panino</a><a href="#instagram">Instagram</a><a href="#menu">Menu</a><a href="#feste">Feste</a><a href="#orari">Orari</a><a href="#contatti">Contatti</a>
     </nav>
     <select id="siteLanguage" aria-label="Lingua">
-      <option value="it">IT</option><option value="en">EN</option><option value="fr">FR</option><option value="el">EL</option>
+      <option value="it">IT</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option>
     </select>
     <button type="button" class="btn small" id="cartOpen">Carrello <span id="cartCount" hidden>0</span></button>
   </div>
@@ -233,7 +233,7 @@
     <form class="card" style="color:var(--ink)" id="eventForm">
       <div class="kicker">Prepara la richiesta</div>
       <label>Nome e cognome<input name="nome" required placeholder="Il tuo nome"></label>
-      <label>Tipo di evento<select name="tipo"><option>Compleanno / 18°</option><option>Festa di compleanno per bambini</option><option>Battesimo</option><option>Comunione / Cresima</option><option>Laurea</option><option>Matrimonio</option><option>Anniversario</option><option>Evento aziendale</option><option>Serata rustica / cena del giovedì</option><option>Serata con DJ / musica</option><option>Altro</option></select></label>
+      <label>Tipo di evento<select name="tipo"><option value="Compleanno / 18°">Compleanno / 18°</option><option value="Festa di compleanno per bambini">Festa di compleanno per bambini</option><option value="Battesimo">Battesimo</option><option value="Comunione / Cresima">Comunione / Cresima</option><option value="Laurea">Laurea</option><option value="Matrimonio">Matrimonio</option><option value="Anniversario">Anniversario</option><option value="Evento aziendale">Evento aziendale</option><option value="Serata rustica / cena del giovedì">Serata rustica / cena del giovedì</option><option value="Serata con DJ / musica">Serata con DJ / musica</option><option value="Altro">Altro</option></select></label>
       <label>Data desiderata<input name="data" type="date"></label>
       <label>Numero invitati<input name="ospiti" type="number" min="1" placeholder="Es. 40"></label>
       <label>Dettagli<textarea name="dettagli" placeholder="Orario, richieste, idea della festa..."></textarea></label>
@@ -281,7 +281,7 @@
       <h3>Richiedi informazioni</h3>
       <label>Nome<input name="nome" required maxlength="100" placeholder="Il tuo nome"></label>
       <label>Attività o azienda<input name="attivita" maxlength="120" placeholder="Nome della tua attività"></label>
-      <label>Come posso aiutarti?<select name="richiesta"><option>Vorrei un sito web come questo</option><option>Vorrei rinnovare il mio sito</option><option>Vorrei un sito per il mio locale</option><option>Vorrei informazioni e un preventivo</option><option>Altro progetto</option></select></label>
+      <label>Come posso aiutarti?<select name="richiesta"><option value="Vorrei un sito web come questo">Vorrei un sito web come questo</option><option value="Vorrei rinnovare il mio sito">Vorrei rinnovare il mio sito</option><option value="Vorrei un sito per il mio locale">Vorrei un sito per il mio locale</option><option value="Vorrei informazioni e un preventivo">Vorrei informazioni e un preventivo</option><option value="Altro progetto">Altro progetto</option></select></label>
       <label>Raccontami la tua idea<textarea name="messaggio" placeholder="Raccontami la tua idea..."></textarea></label>
       <button class="btn" type="submit">Invia su WhatsApp ↗</button>
     </form>
@@ -326,7 +326,7 @@
     <input id="orderName" placeholder="Il tuo nome" autocomplete="name">
     <p class="field-error" id="nameError" hidden>Scrivi il tuo nome per continuare.</p>
     <label for="orderMode">Modalità</label>
-    <select id="orderMode"><option>Ritiro al banco</option><option>Asporto</option><option>Da consumare al tavolo</option></select>
+    <select id="orderMode"><option value="Ritiro al banco">Ritiro al banco</option><option value="Asporto">Asporto</option><option value="Da consumare al tavolo">Da consumare al tavolo</option></select>
     <label for="orderTime">Ora desiderata</label>
     <select id="orderTime"></select>
     <label for="orderNotes">Dettagli</label>

@@ -17,5 +17,26 @@
   <p><a class="btn" href="index.html">Apri il sito ↗</a></p>
   <p class="fine">QR punta a: https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/</p>
 </main>
+<script>
+(function () {
+  var T = {
+    "Il menu, in un attimo.": ["The menu, in a moment.", "Le menu, en un instant.", "Das Menü, in einem Augenblick."],
+    "Inquadra il QR con la fotocamera: si apre il sito con menu, ordini e prenotazioni.": ["Scan the QR code with your camera: the website with menu, orders and bookings will open.", "Scannez le QR code avec l’appareil photo : le site avec menu, commandes et réservations s’ouvrira.", "Scanne den QR-Code mit der Kamera: Die Website mit Menü, Bestellungen und Reservierungen öffnet sich."],
+    "Apri il sito ↗": ["Open the website ↗", "Ouvrir le site ↗", "Website öffnen ↗"]
+  };
+  var lang = 'it';
+  try { lang = localStorage.getItem('belvedere-language') || 'it'; } catch (e) {}
+  if (['en', 'fr', 'de'].indexOf(lang) < 0) return;
+  var idx = { en: 0, fr: 1, de: 2 }[lang];
+  document.documentElement.lang = lang;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    var k = n.nodeValue.trim();
+    if (T[k]) n.nodeValue = n.nodeValue.replace(k, T[k][idx]);
+  });
+})();
+</script>
 </body>
 </html>

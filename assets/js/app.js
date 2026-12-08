@@ -7,18 +7,23 @@ try { cart = JSON.parse(localStorage.getItem('belvedere-cart') || '{}'); } catch
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-const eur = n => '€ ' + Number(n).toFixed(2).replace('.', ',');
+const eur = n => {
+  const v = Number(n);
+  if (siteLang === 'en') return '€' + v.toFixed(2);
+  if (siteLang === 'fr' || siteLang === 'de') return v.toFixed(2).replace('.', ',') + ' €';
+  return '€ ' + v.toFixed(2).replace('.', ',');
+};
 const waLink = (phone, text) => 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
 const SITE_URL = 'https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/';
 
 function tr(value) {
   if (siteLang === 'it' || !value) return value;
-  const i = { en: 0, fr: 1, el: 2 }[siteLang];
+  const i = { en: 0, fr: 1, de: 2 }[siteLang];
   return (OFFLINE_TRANSLATIONS[value] || [])[i] || (categoryTranslations[value] || [])[i] || value;
 }
 function trMenu(value) {
   if (siteLang === 'it' || !value) return value;
-  const i = { en: 0, fr: 1, el: 2 }[siteLang];
+  const i = { en: 0, fr: 1, de: 2 }[siteLang];
   if (OFFLINE_TRANSLATIONS[value]) return OFFLINE_TRANSLATIONS[value][i] || value;
   let out = value;
   Object.keys(foodTerms).sort((a, b) => b.length - a.length).forEach(k => { out = out.split(k).join(foodTerms[k][i]); });
@@ -28,7 +33,14 @@ function priceNum(p) { return parseFloat(String(p).replace(',', '.')); }
 function priceDisplay(p) { return eur(priceNum(p)); }
 
 const DAY_KEYS = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
-const DAY_LABELS = { lun: 'Lunedì', mar: 'Martedì', mer: 'Mercoledì', gio: 'Giovedì', ven: 'Venerdì', sab: 'Sabato', dom: 'Domenica' };
+const DAY_LABELS = {
+  it: { lun: 'Lunedì', mar: 'Martedì', mer: 'Mercoledì', gio: 'Giovedì', ven: 'Venerdì', sab: 'Sabato', dom: 'Domenica' },
+  en: { lun: 'Monday', mar: 'Tuesday', mer: 'Wednesday', gio: 'Thursday', ven: 'Friday', sab: 'Saturday', dom: 'Sunday' },
+  fr: { lun: 'Lundi', mar: 'Mardi', mer: 'Mercredi', gio: 'Jeudi', ven: 'Vendredi', sab: 'Samedi', dom: 'Dimanche' },
+  de: { lun: 'Montag', mar: 'Dienstag', mer: 'Mittwoch', gio: 'Donnerstag', ven: 'Freitag', sab: 'Samstag', dom: 'Sonntag' }
+};
+const LANG_LOCALE = { it: 'it-IT', en: 'en-GB', fr: 'fr-FR', de: 'de-DE' };
+function dayLabel(k) { return (DAY_LABELS[siteLang] || DAY_LABELS.it)[k]; }
 function toMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
 function isOpenAt(now) {
   if (!CONFIG) return null;
@@ -61,7 +73,7 @@ function isOpenAt(now) {
     if (!iv) continue;
     for (const [o] of iv) {
       if (d === 0 && toMin(o) <= nowMins) continue;
-      return { open: false, opens: o, opensDay: d === 0 ? null : DAY_LABELS[DAY_KEYS[date.getDay()]] };
+      return { open: false, opens: o, opensDay: d === 0 ? null : dayLabel(DAY_KEYS[date.getDay()]) };
     }
   }
   return { open: false };
@@ -72,20 +84,20 @@ function renderHours() {
   const order = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
   table.innerHTML = order.map(k => {
     const v = CONFIG.hours.display[k] || '—';
-    return '<tr class="' + (k === todayKey ? 'today' : '') + '"><td>' + DAY_LABELS[k] + '</td><td>' + v + '</td></tr>';
+    return '<tr class="' + (k === todayKey ? 'today' : '') + '"><td>' + dayLabel(k) + '</td><td>' + tr(v) + '</td></tr>';
   }).join('');
 }
 function renderOpenBadge() {
   const badge = $('#openBadge'), txt = $('#openBadgeText');
   if (!badge || !txt || !CONFIG) return;
   const st = isOpenAt(new Date());
-  if (!st) { txt.textContent = 'Orari indicativi'; return; }
+  if (!st) { txt.textContent = tr('Orari indicativi'); return; }
   if (st.open) {
     badge.classList.remove('closed');
-    txt.textContent = 'Aperto ora · chiude alle ' + st.closes.replace(' (+1g)', '');
+    txt.textContent = tr('Aperto ora') + ' · ' + tr('chiude alle') + ' ' + st.closes.replace(' (+1g)', '');
   } else {
     badge.classList.add('closed');
-    txt.textContent = 'Chiuso ora' + (st.opens ? ' · apre ' + (st.opensDay ? st.opensDay + ' ' : '') + 'alle ' + st.opens : '');
+    txt.textContent = tr('Chiuso ora') + (st.opens ? ' · ' + tr('apre') + ' ' + (st.opensDay ? st.opensDay + ' ' : '') + tr('alle') + ' ' + st.opens : '');
   }
 }
 function nextThursdayDate() {
@@ -98,7 +110,7 @@ function nextThursdayDate() {
 function renderNextThursday() {
   const el = $('#nextThursday'); if (!el) return;
   const d = nextThursdayDate();
-  el.textContent = 'Prossima serata rustica: giovedì ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+  el.textContent = tr('Prossima serata rustica:') + ' ' + d.toLocaleDateString(LANG_LOCALE[siteLang] || 'it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 function renderCountdown() {
   const el = $('#countdown'); if (!el) return;
@@ -110,7 +122,9 @@ function renderCountdown() {
   const mins = Math.floor(diff / 60000) % 60;
   const secs = Math.floor(diff / 1000) % 60;
   const pad = n => String(n).padStart(2, '0');
-  el.innerHTML = days + '<small> giorni </small>' + pad(hours) + '<small> ore </small>' + pad(mins) + '<small> min </small>' + pad(secs) + '<small> sec</small>';
+  const dUnit = days === 1 ? tr('giorno') : tr('giorni');
+  const hUnit = hours === 1 ? tr('ora') : tr('ore');
+  el.innerHTML = days + '<small> ' + dUnit + ' </small>' + pad(hours) + '<small> ' + hUnit + ' </small>' + pad(mins) + '<small> ' + tr('min') + ' </small>' + pad(secs) + '<small> ' + tr('sec') + '</small>';
 }
 
 function renderFilters() {
@@ -143,7 +157,7 @@ function renderMenu() {
       return '<div class="dish"><div><strong>' + escapeHtml(it.name) + '</strong>' +
         (it.description ? '<small>' + escapeHtml(trMenu(it.description)) + '</small>' : '') +
         '<div class="add"><button type="button" class="add-btn" data-add="' + escapeAttr(key) + '">+ ' + tr('Aggiungi') + '</button>' +
-        (qty ? '<button type="button" class="qty-btn" data-dec="' + escapeAttr(key) + '" aria-label="Rimuovi uno">−</button><span class="qty">' + qty + '</span><button type="button" class="qty-btn" data-inc="' + escapeAttr(key) + '" aria-label="Aggiungi uno">+</button>' : '') +
+        (qty ? '<button type="button" class="qty-btn" data-dec="' + escapeAttr(key) + '" aria-label="' + tr('Rimuovi uno') + '">−</button><span class="qty">' + qty + '</span><button type="button" class="qty-btn" data-inc="' + escapeAttr(key) + '" aria-label="' + tr('Aggiungi uno') + '">+</button>' : '') +
         '</div></div><span class="price">' + priceDisplay(it.price) + '</span></div>';
     }).join('') + '</div>';
   }).join('');
@@ -174,16 +188,16 @@ function updateCartUI() {
   const body = $('#cartBody'); if (!body) return;
   const entries = Object.entries(cart);
   if (!entries.length) {
-    body.innerHTML = '<p style="font-size:18px;font-weight:800">Il carrello è vuoto.</p><p class="muted">Sfoglia il menu e aggiungi i piatti che ti piacciono.</p><p><button type="button" class="btn" data-goto-menu>Vai al menu ↓</button></p>';
+    body.innerHTML = '<p style="font-size:18px;font-weight:800">' + tr('Il carrello è vuoto.') + '</p><p class="muted">' + tr('Sfoglia il menu e aggiungi i piatti che ti piacciono.') + '</p><p><button type="button" class="btn" data-goto-menu>' + tr('Vai al menu ↓') + '</button></p>';
     if (orderStep !== 1) showStep(1);
     return;
   }
   body.innerHTML = entries.map(([key, it]) =>
-    '<div class="cart-item"><div class="cart-item-top"><div><strong>' + escapeHtml(it.name) + '</strong><br><span class="muted">' + eur(it.price) + ' cad.</span></div>' +
+    '<div class="cart-item"><div class="cart-item-top"><div><strong>' + escapeHtml(it.name) + '</strong><br><span class="muted">' + eur(it.price) + ' ' + tr('cad.') + '</span></div>' +
     '<span class="cart-line-price">' + eur(it.price * it.qty) + '</span></div>' +
-    '<div class="cart-controls"><button type="button" class="qty-btn" data-cdec="' + escapeAttr(key) + '" aria-label="Rimuovi uno">−</button><span class="qty">' + it.qty + '</span><button type="button" class="qty-btn" data-cinc="' + escapeAttr(key) + '" aria-label="Aggiungi uno">+</button>' +
+    '<div class="cart-controls"><button type="button" class="qty-btn" data-cdec="' + escapeAttr(key) + '" aria-label="' + tr('Rimuovi uno') + '">−</button><span class="qty">' + it.qty + '</span><button type="button" class="qty-btn" data-cinc="' + escapeAttr(key) + '" aria-label="' + tr('Aggiungi uno') + '">+</button>' +
     '<span class="cart-item-sub">' + it.qty + ' × ' + eur(it.price) + ' = ' + eur(it.price * it.qty) + '</span>' +
-    '<button type="button" class="remove-btn" data-cremove="' + escapeAttr(key) + '" aria-label="Rimuovi dal carrello">✕ Rimuovi</button></div></div>'
+    '<button type="button" class="remove-btn" data-cremove="' + escapeAttr(key) + '" aria-label="' + tr('Rimuovi dal carrello') + '">' + tr('✕ Rimuovi') + '</button></div></div>'
   ).join('');
   $$('[data-cinc]', body).forEach(b => b.addEventListener('click', () => changeQty(b.dataset.cinc, 1)));
   $$('[data-cdec]', body).forEach(b => b.addEventListener('click', () => changeQty(b.dataset.cdec, -1)));
@@ -194,7 +208,7 @@ function removeItem(key) {
   const name = cart[key].name;
   delete cart[key];
   saveCart(); renderMenu();
-  toast(name + ' rimosso');
+  toast(name + ' ' + tr('rimosso'));
 }
 function openCart() { $('#cartDrawer').classList.add('open'); $('#overlay').classList.add('open'); buildTimeSlots(); showStep(1); }
 function closeCart() { $('#cartDrawer').classList.remove('open'); $('#overlay').classList.remove('open'); }
@@ -228,13 +242,14 @@ function buildOrderText() {
   const lines = entries.map(([, it]) => '• ' + it.qty + ' × ' + it.name + ' — ' + eur(it.price * it.qty));
   const name = ($('#orderName').value || '').trim();
   const timeSel = $('#orderTime');
-  const timeVal = timeSel ? (timeSel.value || 'Il prima possibile') : 'Il prima possibile';
-  return ['Ciao Belvedere Café! Vorrei ordinare:', '', ...lines, '',
-    'Totale: ' + eur(cartTotal()),
-    'Nome: ' + name,
-    'Modalità: ' + $('#orderMode').value,
-    'Ora desiderata: ' + timeVal,
-    'Dettagli: ' + (($('#orderNotes').value || '').trim() || '—')].join('\n');
+  let timeVal = timeSel ? (timeSel.value || 'Il prima possibile') : 'Il prima possibile';
+  if (timeVal === 'Il prima possibile') timeVal = tr('Il prima possibile');
+  return [tr('Ciao Belvedere Café! Vorrei ordinare:'), '', ...lines, '',
+    tr('Totale:') + ' ' + eur(cartTotal()),
+    tr('Nome:') + ' ' + name,
+    tr('Modalità:') + ' ' + tr($('#orderMode').value),
+    tr('Ora desiderata:') + ' ' + timeVal,
+    tr('Dettagli:') + ' ' + (($('#orderNotes').value || '').trim() || '—')].join('\n');
 }
 function renderPreview() {
   const prev = $('#orderPreview'); if (!prev) return;
@@ -256,7 +271,7 @@ function validateName() {
 }
 function sendOrder() {
   const entries = Object.entries(cart);
-  if (!entries.length) { toast('Il carrello è vuoto'); showStep(1); return; }
+  if (!entries.length) { toast(tr('Il carrello è vuoto')); showStep(1); return; }
   if (!validateName()) return;
   window.open(waLink(CONFIG.venue.whatsapp, buildOrderText()), '_blank', 'noopener');
   showSent();
@@ -265,12 +280,12 @@ function clearCartAfterSend() {
   cart = {};
   saveCart(); renderMenu();
   showStep(1); closeCart();
-  toast('Grazie! Ordine inviato');
+  toast(tr('Grazie! Ordine inviato'));
 }
 function slotLabel(d, withDay) {
   const hh = String(d.getHours()).padStart(2, '0');
   const mm = String(d.getMinutes()).padStart(2, '0');
-  return withDay ? DAY_LABELS[DAY_KEYS[d.getDay()]] + ' ' + hh + ':' + mm : hh + ':' + mm;
+  return withDay ? dayLabel(DAY_KEYS[d.getDay()]) + ' ' + hh + ':' + mm : hh + ':' + mm;
 }
 function buildTimeSlots() {
   const sel = $('#orderTime'); if (!sel || !CONFIG) return;
@@ -296,11 +311,11 @@ function buildTimeSlots() {
   if (note) note.hidden = isOpen;
   sel.innerHTML = '';
   if (!winOpen) {
-    sel.innerHTML = '<option value="Il prima possibile">Il prima possibile</option>';
+    sel.innerHTML = '<option value="Il prima possibile">' + tr('Il prima possibile') + '</option>';
     return;
   }
   const opts = [];
-  if (isOpen) opts.push({ value: 'Il prima possibile', label: 'Il prima possibile', disabled: false });
+  if (isOpen) opts.push({ value: 'Il prima possibile', label: tr('Il prima possibile'), disabled: false });
   const t = new Date(winOpen);
   while (t < winClose) {
     const past = t <= now;
@@ -312,17 +327,51 @@ function buildTimeSlots() {
   if (firstEnabled) sel.value = isOpen ? 'Il prima possibile' : firstEnabled.value;
 }
 
+const origTexts = new WeakMap();
+const SKIP_I18N = '#menuContent,#filters,#hoursTable,#cartBody,#cartTotalRow,#orderPreview,#countdown,#nextThursday,#openBadgeText,#toast,#cartCount,#cartCountMobile,#siteLanguage';
+function translateTextNode(node) {
+  const parent = node.parentElement;
+  if (!parent) return;
+  if (parent.closest('script,style')) return;
+  if (parent.closest(SKIP_I18N)) return;
+  const raw = node.nodeValue;
+  if (!raw || !raw.trim()) return;
+  if (!origTexts.has(node)) origTexts.set(node, raw);
+  const orig = origTexts.get(node);
+  const key = orig.trim();
+  const t = tr(key);
+  const lead = orig.slice(0, orig.length - orig.trimStart().length);
+  const trail = orig.slice(orig.trimEnd().length);
+  const next = lead + t + trail;
+  if (node.nodeValue === next) return;
+  node.nodeValue = next;
+}
+function translateAttr(el, attr) {
+  const dk = 'data-orig-' + attr;
+  if (!el.hasAttribute(dk)) el.setAttribute(dk, el.getAttribute(attr));
+  const orig = el.getAttribute(dk);
+  const t = tr(orig);
+  if (t !== orig) el.setAttribute(attr, t);
+}
 function applyLanguage(lang) {
-  if (!['it', 'en', 'fr', 'el'].includes(lang)) lang = 'it';
+  if (!['it', 'en', 'fr', 'de'].includes(lang)) lang = 'it';
   siteLang = lang; document.documentElement.lang = lang;
-  $$('[data-i18n]').forEach(el => {
-    if (!el.dataset.orig) el.dataset.orig = el.textContent.trim();
-    const raw = el.dataset.orig;
-    if (OFFLINE_TRANSLATIONS[raw] || raw === el.textContent.trim()) el.textContent = tr(raw);
-  });
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(translateTextNode);
+  $$('[placeholder]').forEach(el => translateAttr(el, 'placeholder'));
+  $$('[aria-label]').forEach(el => translateAttr(el, 'aria-label'));
+  $$('img[alt]').forEach(el => translateAttr(el, 'alt'));
+  $$('iframe[title]').forEach(el => translateAttr(el, 'title'));
+  const md = document.querySelector('meta[name="description"]');
+  if (md) { if (!md.dataset.orig) md.dataset.orig = md.getAttribute('content'); md.setAttribute('content', tr(md.dataset.orig)); }
+  const ogd = document.querySelector('meta[property="og:description"]');
+  if (ogd) { if (!ogd.dataset.orig) ogd.dataset.orig = ogd.getAttribute('content'); ogd.setAttribute('content', tr(ogd.dataset.orig)); }
   const search = $('#search');
-  if (search) search.placeholder = lang === 'it' ? '🔎 Cerca burger, gin, cocktail...' : lang === 'en' ? '🔎 Search burgers, gin, cocktails...' : lang === 'fr' ? '🔎 Rechercher burgers, gin, cocktails...' : '🔎 Αναζήτηση burger, gin, κοκτέιλ...';
-  renderFilters(); renderMenu(); renderOpenBadge();
+  if (search) search.placeholder = tr('🔎 Cerca burger, gin, cocktail...');
+  renderFilters(); renderMenu(); renderHours(); renderNextThursday(); renderCountdown(); renderOpenBadge(); updateCartUI();
+  if (orderStep === 3) renderPreview();
   try { localStorage.setItem('belvedere-language', lang); } catch (e) {}
   const picker = $('#siteLanguage'); if (picker) picker.value = lang;
 }
@@ -335,27 +384,28 @@ function applyImages() {
   });
 }
 async function copySiteLink() {
-  try { await navigator.clipboard.writeText(SITE_URL); toast('Link copiato'); }
+  try { await navigator.clipboard.writeText(SITE_URL); toast(tr('Link copiato')); }
   catch (e) {
     const ta = document.createElement('textarea'); ta.value = SITE_URL; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('Link copiato'); } catch (e2) { toast(SITE_URL); }
+    try { document.execCommand('copy'); toast(tr('Link copiato')); } catch (e2) { toast(SITE_URL); }
     ta.remove();
   }
 }
 async function shareSite() {
-  const data = { title: 'Belvedere Café — Grotte', text: 'Vieni affamato, esci felice. Burger, cocktail, gin e feste private a Grotte.', url: SITE_URL };
+  const data = { title: 'Belvedere Café — Grotte', text: tr('Vieni affamato, esci felice. Burger, cocktail, gin e feste private a Grotte.'), url: SITE_URL };
   if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
   else { copySiteLink(); }
 }
 
 async function init() {
+  try { const sv = localStorage.getItem('belvedere-language'); if (sv && ['it', 'en', 'fr', 'de'].includes(sv)) siteLang = sv; } catch (e) {}
   applyImages();
   try {
     const [cfgRes, menuRes] = await Promise.all([fetch('data/config.json'), fetch('data/menu.json')]);
     CONFIG = await cfgRes.json();
     MENU = await menuRes.json();
   } catch (e) {
-    $('#menuContent').innerHTML = '<p class="noresult">Il menu non si è caricato. Ricarica la pagina o contatta il locale al +39 329 081 0027.</p>';
+    $('#menuContent').innerHTML = '<p class="noresult">' + tr('Il menu non si è caricato. Ricarica la pagina o contatta il locale al +39 329 081 0027.') + '</p>';
     return;
   }
   renderHours(); renderOpenBadge(); renderNextThursday(); renderCountdown();
@@ -377,7 +427,7 @@ async function init() {
   $('#cartClose').addEventListener('click', closeCart);
   $('#overlay').addEventListener('click', closeCart);
   $('#orderSend').addEventListener('click', sendOrder);
-  $('#toStep2').addEventListener('click', () => { if (!cartCount()) { toast('Il carrello è vuoto'); return; } showStep(2); });
+  $('#toStep2').addEventListener('click', () => { if (!cartCount()) { toast(tr('Il carrello è vuoto')); return; } showStep(2); });
   $('#toStep3').addEventListener('click', () => { if (validateName()) showStep(3); });
   $('#backToStep1').addEventListener('click', () => showStep(1));
   $('#backToStep2').addEventListener('click', () => showStep(2));
@@ -390,32 +440,31 @@ async function init() {
   $('#bookingForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const text = ['Ciao Belvedere Café! Vorrei prenotare un tavolo.', '',
-      'Nome: ' + (f.get('nome') || ''), 'Data: ' + (f.get('data') || 'Da definire'),
-      'Ora: ' + (f.get('ora') || ''), 'Persone: ' + (f.get('persone') || ''),
-      'Telefono: ' + (f.get('telefono') || '—'), 'Dettagli: ' + (f.get('dettagli') || '—')].join('\n');
+    const text = [tr('Ciao Belvedere Café! Vorrei prenotare un tavolo.'), '',
+      tr('Nome:') + ' ' + (f.get('nome') || ''), tr('Data:') + ' ' + (f.get('data') || tr('Da definire')),
+      tr('Ora:') + ' ' + (f.get('ora') || ''), tr('Persone:') + ' ' + (f.get('persone') || ''),
+      tr('Telefono:') + ' ' + (f.get('telefono') || '—'), tr('Dettagli:') + ' ' + (f.get('dettagli') || '—')].join('\n');
     window.open(waLink(CONFIG.venue.whatsapp, text), '_blank', 'noopener');
   });
   $('#eventForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const text = ['Ciao Belvedere Café! Vorrei informazioni per organizzare un evento.', '',
-      'Nome: ' + (f.get('nome') || ''), 'Tipo: ' + (f.get('tipo') || ''),
-      'Data: ' + (f.get('data') || 'Da definire'), 'Invitati: ' + (f.get('ospiti') || 'Da definire'),
-      'Dettagli: ' + (f.get('dettagli') || 'Nessun dettaglio aggiuntivo')].join('\n');
+    const text = [tr('Ciao Belvedere Café! Vorrei informazioni per organizzare un evento.'), '',
+      tr('Nome:') + ' ' + (f.get('nome') || ''), tr('Tipo:') + ' ' + tr(f.get('tipo') || ''),
+      tr('Data:') + ' ' + (f.get('data') || tr('Da definire')), tr('Invitati:') + ' ' + (f.get('ospiti') || tr('Da definire')),
+      tr('Dettagli:') + ' ' + (f.get('dettagli') || tr('Nessun dettaglio aggiuntivo'))].join('\n');
     window.open(waLink(CONFIG.venue.whatsapp, text), '_blank', 'noopener');
   });
   const creator = $('#creatorContactForm');
   if (creator) creator.addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const text = ['Ciao Peppe! Vorrei informazioni per la realizzazione di un sito web.', '',
-      'Nome: ' + (f.get('nome') || ''), 'Attività: ' + (f.get('attivita') || 'Non indicata'),
-      'Richiesta: ' + (f.get('richiesta') || ''), 'Dettagli: ' + (f.get('messaggio') || 'Nessun dettaglio aggiuntivo')].join('\n');
+    const text = [tr('Ciao Peppe! Vorrei informazioni per la realizzazione di un sito web.'), '',
+      tr('Nome:') + ' ' + (f.get('nome') || ''), tr('Attività:') + ' ' + (f.get('attivita') || tr('Non indicata')),
+      tr('Richiesta:') + ' ' + tr(f.get('richiesta') || ''), tr('Dettagli:') + ' ' + (f.get('messaggio') || tr('Nessun dettaglio aggiuntivo'))].join('\n');
     window.open(waLink(CONFIG.creator.whatsapp, text), '_blank', 'noopener');
   });
-  let saved = 'it';
-  try { saved = localStorage.getItem('belvedere-language') || 'it'; } catch (e) {}
+  let saved = siteLang;
   $('#siteLanguage').addEventListener('change', e => applyLanguage(e.target.value));
   applyLanguage(saved);
   setInterval(renderOpenBadge, 60000);
