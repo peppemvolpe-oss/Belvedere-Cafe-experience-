@@ -124,7 +124,7 @@ function renderCountdown() {
   const pad = n => String(n).padStart(2, '0');
   const dUnit = days === 1 ? tr('giorno') : tr('giorni');
   const hUnit = hours === 1 ? tr('ora') : tr('ore');
-  el.innerHTML = days + '<small> ' + dUnit + ' </small>' + pad(hours) + '<small> ' + hUnit + ' </small>' + pad(mins) + '<small> ' + tr('min') + ' </small>' + pad(secs) + '<small> ' + tr('sec') + '</small>';
+  el.innerHTML = '<span class="cd-unit">' + days + '<small> ' + dUnit + ' </small></span><span class="cd-unit">' + pad(hours) + '<small> ' + hUnit + ' </small></span><span class="cd-unit">' + pad(mins) + '<small> ' + tr('min') + ' </small></span><span class="cd-unit">' + pad(secs) + '<small> ' + tr('sec') + '</small></span>';
 }
 
 function renderFilters() {

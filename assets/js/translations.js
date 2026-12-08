@@ -52,12 +52,12 @@ const OFFLINE_TRANSLATIONS = {
  "Il gusto di stare": [
   "The joy of being",
   "Le plaisir d’être",
-  "Die Freude, dabei zu sein"
+  "Die Freude, zusammen"
  ],
  "insieme": [
   "together",
   "ensemble",
-  "zusammen"
+  "zu sein"
  ],
  "Un posto da vivere, non solo da visitare. Burger, panini, cocktail, una ricca selezione di gin e serate da condividere nel cuore di Grotte.": [
   "A place to experience, not just visit. Burgers, sandwiches, cocktails, a rich gin selection and evenings to share in the heart of Grotte.",
@@ -1989,15 +1989,15 @@ const OFFLINE_TRANSLATIONS = {
   "Les Pizzas",
   "Pizza"
  ],
- "🍕 Inaugurazione forno stasera": [
-  "🍕 Oven opening tonight",
-  "🍕 Inauguration du four ce soir",
-  "🍕 Ofen-Einweihung heute Abend"
+ "🍕 Le pizze arrivano": [
+  "🍕 Pizza is coming",
+  "🍕 Les pizzas arrivent",
+  "🍕 Pizza kommt"
  ],
- "🍕 INAUGURAZIONE FORNO STASERA • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRAZZA AL TRAMONTO • FESTE PRIVATE • GROTTE • SICILIA •": [
-  "🍕 OVEN OPENING TONIGHT • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • SUNSET TERRACE • PRIVATE PARTIES • GROTTE • SICILY •",
-  "🍕 INAUGURATION DU FOUR CE SOIR • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRASSE AU COUCHER DU SOLEIL • FÊTES PRIVÉES • GROTTE • SICILE •",
-  "🍕 OFEN-EINWEIHUNG HEUTE ABEND • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRASSE BEI SONNENUNTERGANG • PRIVATE FEIERN • GROTTE • SIZILIEN •"
+ "🍕 FORNO CUPPONE • LE PIZZE ARRIVANO • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRAZZA AL TRAMONTO • FESTE PRIVATE • GROTTE • SICILIA •": [
+  "🍕 CUPPONE OVEN • PIZZA IS COMING • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • SUNSET TERRACE • PRIVATE PARTIES • GROTTE • SICILY •",
+  "🍕 FOUR CUPPONE • LES PIZZAS ARRIVENT • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRASSE AU COUCHER DU SOLEIL • FÊTES PRIVÉES • GROTTE • SICILE •",
+  "🍕 CUPPONE-OFEN • PIZZA KOMMT • BURGER • SMASHBURGER • PINSE • COCKTAIL • GIN • APERISPRITZ • DJ SET • TERRASSE BEI SONNENUNTERGANG • PRIVATE FEIERN • GROTTE • SIZILIEN •"
  ],
  "Il forno · Novità": [
   "The oven · New",
@@ -2009,20 +2009,15 @@ const OFFLINE_TRANSLATIONS = {
   "LES PIZZAS ARRIVENT.",
   "DIE PIZZEN KOMMEN."
  ],
- "Stasera, 8 dicembre 2026, inauguriamo il nostro forno Cuppone.": [
-  "Tonight, 8 December 2026, we open our Cuppone oven.",
-  "Ce soir, le 8 décembre 2026, nous inaugurons notre four Cuppone.",
-  "Heute Abend, am 8. Dezember 2026, weihen wir unseren Cuppone-Ofen ein."
+ "Il forno Cuppone è arrivato al Belvedere.": [
+  "The Cuppone oven has arrived at Belvedere.",
+  "Le four Cuppone est arrivé au Belvedere.",
+  "Der Cuppone-Ofen ist im Belvedere angekommen."
  ],
  "La sala con la parete verde e l'insegna del Belvedere Café, la veranda con i tavoli in legno e le vetrate: il forno è acceso e le pizze arrivano al Belvedere.": [
   "The dining room with the green wall and the Belvedere Café sign, the veranda with wooden tables and glass windows: the oven is on and pizzas are coming to Belvedere.",
   "La salle au mur vert et à l'enseigne Belvedere Café, la véranda avec ses tables en bois et ses baies vitrées : le four est allumé et les pizzas arrivent au Belvedere.",
   "Der Saal mit der grünen Wand und dem Belvedere-Café-Schild, die Veranda mit Holztischen und Glasfenstern: Der Ofen ist an und die Pizzen kommen ins Belvedere."
- ],
- "Vieni stasera all'inaugurazione": [
-  "Come tonight to the opening",
-  "Venez ce soir à l'inauguration",
-  "Komm heute Abend zur Einweihung"
  ],
  "Menu pizze": [
   "Pizza menu",
