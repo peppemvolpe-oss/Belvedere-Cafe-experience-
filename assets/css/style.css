@@ -2,6 +2,8 @@
   --cream:#fff6e9; --cream2:#ffeed2; --paper:#fffdf7; --ink:#14261c; --green:#123524;
   --green2:#1d5c3a; --orange:#ff6b2c; --orange2:#e85d1f; --sun:#ffc53d; --line:#e8dcc3;
   --muted:#5c6b5f; --radius:22px;
+  --night:#1b120c; --night2:#2a1c11; --sunset1:#ffb347; --sunset2:#ff8a3c; --sunset3:#e2481f;
+  --grass:#1e6b41; --deepred:#a81e0e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -29,7 +31,8 @@ header.site{position:sticky;top:0;z-index:40;background:rgba(255,246,233,.96);bo
 nav.main{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
 nav.main a{color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
 select#siteLanguage{border:2px solid var(--ink);border-radius:999px;background:#fff;padding:7px 10px;font-weight:800}
-.hero{padding:56px 0 40px;background:radial-gradient(circle at 85% 10%,#ffe1a8 0,transparent 42%),var(--cream)}
+.hero{padding:56px 0 40px;background:linear-gradient(180deg,#ffe9b0 0%,#ffd27a 34%,#ff9a3d 68%,#ff7a2e 100%)}
+.hero .big em{color:var(--deepred)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
 .hero-photo{border:4px solid var(--ink);border-radius:220px 220px 22px 22px;overflow:hidden;box-shadow:10px 10px 0 var(--sun)}
 .hero-photo img{width:100%;height:520px;object-fit:cover}
@@ -100,4 +103,68 @@ footer a{color:var(--sun)}
   .big{font-size:46px}
   section{padding:40px 0}
   body{padding-bottom:76px}
+}
+
+/* --- Stile Instagram / tramonto: terrazza, AperiSpritz, sera --- */
+.string-lights{height:30px;margin:0 0 18px;background-image:radial-gradient(circle at 50% 8px,#fff3c4 0 6px,rgba(255,243,196,0) 7px),radial-gradient(circle at 50% 8px,#ffcf5c 0 9px,rgba(255,207,92,0) 11px);background-size:44px 30px;background-repeat:repeat-x;border-top:2px solid rgba(255,255,255,.55);border-radius:50% 50% 0 0/100% 100% 0 0}
+section.sunset{background:linear-gradient(180deg,#2b1a12 0%,#7a2e12 42%,#ff6b2c 78%,#ffb347 100%);color:#fff}
+section.sunset .kicker{color:var(--sun)}
+section.sunset .lede{color:#ffe9d2}
+section.sunset .muted{color:#ffd9b8}
+section.sunset .pill{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+section.aperol{background:linear-gradient(135deg,#ff8a3c 0%,#ff6b2c 55%,#e2481f 100%);color:#fff}
+section.aperol .kicker{color:#ffe9b0}
+section.aperol .lede{color:#fff3e2}
+section.aperol .price-big{color:#fff}
+section.night{background:var(--night);color:#fff}
+section.night .kicker{color:var(--sun)}
+section.night .lede{color:#f3e2cf}
+section.night .muted{color:#cbb69e}
+.ig-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:2px solid #fff;padding:14px 22px;border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer;font-size:16px}
+.ig-btn:hover{filter:brightness(1.1)}
+.ig-btn.ghost{background:transparent;border-color:#fff}
+.reel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.reel-card{background:var(--night2);border:2px solid #4a3421;border-radius:18px;padding:20px;color:#fff}
+.reel-card h3{color:#fff;font-size:21px}
+.reel-card p{color:#e8d5bd}
+.reel-card a{color:var(--sun);font-weight:900}
+.reel-card .reel-date{color:#cbb69e;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ig-dish{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;color:var(--ink)}
+.ig-dish h3{font-size:22px}
+.ig-dish .special{font-size:20px;font-weight:900;color:var(--deepred)}
+.terrazza-list{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.terrazza-list li{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 14px;font-weight:800}
+
+/* --- Carrello / ordine: procedura in 3 passi, layout verticale --- */
+.drawer{width:min(480px,96vw)}
+.steps{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 20px}
+.steps li{flex:1;text-align:center;font-size:14px;font-weight:900;padding:10px 4px;border-radius:999px;background:#f3e8d2;color:var(--muted);border:2px solid var(--line)}
+.steps li.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.steps li.done{background:var(--green);color:#fff;border-color:var(--green)}
+.order-step label{display:block;font-weight:800;margin:20px 0 6px;font-size:16px}
+.order-step input,.order-step select,.order-step textarea{width:100%;padding:14px;border:2px solid var(--ink);border-radius:12px;font-size:16px;background:#fff;font-family:inherit}
+.order-step textarea{min-height:90px;resize:vertical}
+.order-step input.invalid{border-color:var(--deepred);background:#fff0ec;outline:2px solid var(--deepred)}
+.field-error{color:var(--deepred);font-weight:800;font-size:15px;margin:6px 0 0}
+.cart-item{display:block;border-bottom:2px solid var(--line);padding:16px 0}
+.cart-item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cart-item-top strong{font-size:18px}
+.cart-line-price{font-weight:900;color:var(--orange2);white-space:nowrap;font-size:17px}
+.cart-item-sub{color:var(--muted);font-size:15px;margin:4px 0 10px}
+.cart-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qty-btn{width:44px;height:44px;font-size:22px;border-radius:50%}
+.qty{font-weight:900;min-width:28px;text-align:center;font-size:18px}
+.remove-btn{border:2px solid var(--deepred);background:#fff;color:var(--deepred);border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;font-size:15px;margin-left:auto}
+.cart-total-row{display:flex;justify-content:space-between;font-size:26px;border-top:3px solid var(--ink);padding-top:14px;margin-top:14px}
+.cart-total-row strong:last-child{color:var(--orange2)}
+.drawer .btn{width:100%;justify-content:center;margin:8px 0;font-size:17px}
+.drawer .btn.ghost{width:100%}
+.closed-note{background:#fff1c9;border:2px solid var(--sun);border-radius:14px;padding:14px;font-weight:800;font-size:16px}
+.preview-box{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;white-space:pre-wrap;font-size:16px;line-height:1.6;word-break:break-word}
+.order-note{font-size:15px}
+@media(max-width:600px){
+  .reel-grid,.terrazza-list{grid-template-columns:1fr}
+  .drawer{padding:20px 18px 90px}
+  .steps li{font-size:12px}
+  .cart-item-top strong{font-size:17px}
 }

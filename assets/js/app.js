@@ -169,20 +169,34 @@ function updateCartUI() {
   const badge = $('#cartCount'); if (badge) { badge.hidden = n === 0; badge.textContent = n; }
   const mob = $('#cartCountMobile'); if (mob) mob.textContent = n;
   const total = $('#cartTotal'); if (total) total.textContent = eur(cartTotal());
+  const totalRow = $('#cartTotalRow'); if (totalRow) totalRow.hidden = n === 0;
+  const next = $('#toStep2'); if (next) next.hidden = n === 0;
   const body = $('#cartBody'); if (!body) return;
   const entries = Object.entries(cart);
   if (!entries.length) {
-    body.innerHTML = '<p class="muted">Il carrello è vuoto. Sfoglia il menu e aggiungi i piatti che ti piacciono.</p>';
+    body.innerHTML = '<p style="font-size:18px;font-weight:800">Il carrello è vuoto.</p><p class="muted">Sfoglia il menu e aggiungi i piatti che ti piacciono.</p><p><button type="button" class="btn" data-goto-menu>Vai al menu ↓</button></p>';
+    if (orderStep !== 1) showStep(1);
     return;
   }
   body.innerHTML = entries.map(([key, it]) =>
-    '<div class="cart-item"><div><strong>' + escapeHtml(it.name) + '</strong><br><span class="muted">' + eur(it.price) + ' × ' + it.qty + '</span></div>' +
-    '<div style="display:flex;align-items:center;gap:8px"><button type="button" class="qty-btn" data-cdec="' + escapeAttr(key) + '">−</button><span class="qty">' + it.qty + '</span><button type="button" class="qty-btn" data-cinc="' + escapeAttr(key) + '">+</button><strong>' + eur(it.price * it.qty) + '</strong></div></div>'
+    '<div class="cart-item"><div class="cart-item-top"><div><strong>' + escapeHtml(it.name) + '</strong><br><span class="muted">' + eur(it.price) + ' cad.</span></div>' +
+    '<span class="cart-line-price">' + eur(it.price * it.qty) + '</span></div>' +
+    '<div class="cart-controls"><button type="button" class="qty-btn" data-cdec="' + escapeAttr(key) + '" aria-label="Rimuovi uno">−</button><span class="qty">' + it.qty + '</span><button type="button" class="qty-btn" data-cinc="' + escapeAttr(key) + '" aria-label="Aggiungi uno">+</button>' +
+    '<span class="cart-item-sub">' + it.qty + ' × ' + eur(it.price) + ' = ' + eur(it.price * it.qty) + '</span>' +
+    '<button type="button" class="remove-btn" data-cremove="' + escapeAttr(key) + '" aria-label="Rimuovi dal carrello">✕ Rimuovi</button></div></div>'
   ).join('');
   $$('[data-cinc]', body).forEach(b => b.addEventListener('click', () => changeQty(b.dataset.cinc, 1)));
   $$('[data-cdec]', body).forEach(b => b.addEventListener('click', () => changeQty(b.dataset.cdec, -1)));
+  $$('[data-cremove]', body).forEach(b => b.addEventListener('click', () => removeItem(b.dataset.cremove)));
 }
-function openCart() { $('#cartDrawer').classList.add('open'); $('#overlay').classList.add('open'); }
+function removeItem(key) {
+  if (!cart[key]) return;
+  const name = cart[key].name;
+  delete cart[key];
+  saveCart(); renderMenu();
+  toast(name + ' rimosso');
+}
+function openCart() { $('#cartDrawer').classList.add('open'); $('#overlay').classList.add('open'); buildTimeSlots(); showStep(1); }
 function closeCart() { $('#cartDrawer').classList.remove('open'); $('#overlay').classList.remove('open'); }
 let toastTimer = null;
 function toast(msg) {
@@ -191,19 +205,111 @@ function toast(msg) {
   t.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
 }
-function sendOrder() {
+let orderStep = 1;
+function showStep(n) {
+  orderStep = n;
+  [1, 2, 3].forEach(i => { const el = $('#step' + i); if (el) el.hidden = i !== n; });
+  const sent = $('#stepSent'); if (sent) sent.hidden = true;
+  $$('#orderSteps li').forEach(li => {
+    const s = Number(li.dataset.step);
+    li.classList.toggle('active', s === n);
+    li.classList.toggle('done', s < n);
+  });
+  if (n === 2) buildTimeSlots();
+  if (n === 3) renderPreview();
+}
+function showSent() {
+  [1, 2, 3].forEach(i => { const el = $('#step' + i); if (el) el.hidden = true; });
+  const sent = $('#stepSent'); if (sent) sent.hidden = false;
+  $$('#orderSteps li').forEach(li => { li.classList.remove('active'); li.classList.add('done'); });
+}
+function buildOrderText() {
   const entries = Object.entries(cart);
-  if (!entries.length) { toast('Il carrello è vuoto'); return; }
-  const name = ($('#orderName').value || '').trim();
-  if (!name) { toast('Scrivi il tuo nome'); $('#orderName').focus(); return; }
   const lines = entries.map(([, it]) => '• ' + it.qty + ' × ' + it.name + ' — ' + eur(it.price * it.qty));
-  const text = ['Ciao Belvedere Café! Vorrei ordinare:', '', ...lines, '',
+  const name = ($('#orderName').value || '').trim();
+  const timeSel = $('#orderTime');
+  const timeVal = timeSel ? (timeSel.value || 'Il prima possibile') : 'Il prima possibile';
+  return ['Ciao Belvedere Café! Vorrei ordinare:', '', ...lines, '',
     'Totale: ' + eur(cartTotal()),
     'Nome: ' + name,
     'Modalità: ' + $('#orderMode').value,
-    'Ora desiderata: ' + ($('#orderTime').value || '—'),
+    'Ora desiderata: ' + timeVal,
     'Dettagli: ' + (($('#orderNotes').value || '').trim() || '—')].join('\n');
-  window.open(waLink(CONFIG.venue.whatsapp, text), '_blank', 'noopener');
+}
+function renderPreview() {
+  const prev = $('#orderPreview'); if (!prev) return;
+  prev.textContent = buildOrderText();
+}
+function validateName() {
+  const nameInput = $('#orderName');
+  const name = (nameInput.value || '').trim();
+  const err = $('#nameError');
+  if (!name) {
+    nameInput.classList.add('invalid');
+    if (err) err.hidden = false;
+    nameInput.focus();
+    return false;
+  }
+  nameInput.classList.remove('invalid');
+  if (err) err.hidden = true;
+  return true;
+}
+function sendOrder() {
+  const entries = Object.entries(cart);
+  if (!entries.length) { toast('Il carrello è vuoto'); showStep(1); return; }
+  if (!validateName()) return;
+  window.open(waLink(CONFIG.venue.whatsapp, buildOrderText()), '_blank', 'noopener');
+  showSent();
+}
+function clearCartAfterSend() {
+  cart = {};
+  saveCart(); renderMenu();
+  showStep(1); closeCart();
+  toast('Grazie! Ordine inviato');
+}
+function slotLabel(d, withDay) {
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return withDay ? DAY_LABELS[DAY_KEYS[d.getDay()]] + ' ' + hh + ':' + mm : hh + ':' + mm;
+}
+function buildTimeSlots() {
+  const sel = $('#orderTime'); if (!sel || !CONFIG) return;
+  const note = $('#closedNote');
+  const now = new Date();
+  const week = CONFIG.hours.week;
+  const st = isOpenAt(now);
+  const isOpen = !!(st && st.open);
+  let winOpen = null, winClose = null, withDay = false;
+  for (let d = 0; d < 8 && !winOpen; d++) {
+    const date = new Date(now); date.setDate(date.getDate() + d);
+    const iv = week[DAY_KEYS[date.getDay()]];
+    if (!iv) continue;
+    for (const [o, c] of iv) {
+      const [oh, om] = o.split(':').map(Number);
+      const [ch, cm] = c.split(':').map(Number);
+      const open = new Date(date); open.setHours(oh, om, 0, 0);
+      const close = new Date(date); close.setHours(ch, cm, 0, 0);
+      if (close <= open) close.setDate(close.getDate() + 1);
+      if (close > now) { winOpen = open; winClose = close; withDay = d > 0; break; }
+    }
+  }
+  if (note) note.hidden = isOpen;
+  sel.innerHTML = '';
+  if (!winOpen) {
+    sel.innerHTML = '<option value="Il prima possibile">Il prima possibile</option>';
+    return;
+  }
+  const opts = [];
+  if (isOpen) opts.push({ value: 'Il prima possibile', label: 'Il prima possibile', disabled: false });
+  const t = new Date(winOpen);
+  while (t < winClose) {
+    const past = t <= now;
+    opts.push({ value: slotLabel(t, withDay), label: slotLabel(t, withDay), disabled: past });
+    t.setMinutes(t.getMinutes() + 30);
+  }
+  sel.innerHTML = opts.map(o => '<option value="' + o.value + '"' + (o.disabled ? ' disabled' : '') + '>' + o.label + '</option>').join('');
+  const firstEnabled = opts.find(o => !o.disabled);
+  if (firstEnabled) sel.value = isOpen ? 'Il prima possibile' : firstEnabled.value;
 }
 
 function applyLanguage(lang) {
@@ -257,6 +363,8 @@ async function init() {
   $('#year').textContent = new Date().getFullYear();
   const search = $('#search'); if (search) search.addEventListener('input', renderMenu);
   document.addEventListener('click', e => {
+    const goMenu = e.target.closest('[data-goto-menu]');
+    if (goMenu) { closeCart(); const m = document.querySelector('#menu'); if (m) m.scrollIntoView({ behavior: 'smooth' }); return; }
     const addBtn = e.target.closest('[data-add]');
     if (addBtn) { changeQty(addBtn.dataset.add, 1); toast(addBtn.dataset.add.split('||')[1]); return; }
     const inc = e.target.closest('[data-inc]');
@@ -269,6 +377,13 @@ async function init() {
   $('#cartClose').addEventListener('click', closeCart);
   $('#overlay').addEventListener('click', closeCart);
   $('#orderSend').addEventListener('click', sendOrder);
+  $('#toStep2').addEventListener('click', () => { if (!cartCount()) { toast('Il carrello è vuoto'); return; } showStep(2); });
+  $('#toStep3').addEventListener('click', () => { if (validateName()) showStep(3); });
+  $('#backToStep1').addEventListener('click', () => showStep(1));
+  $('#backToStep2').addEventListener('click', () => showStep(2));
+  $('#confirmSent').addEventListener('click', clearCartAfterSend);
+  $('#keepCart').addEventListener('click', () => showStep(1));
+  $('#orderName').addEventListener('input', e => { e.target.classList.remove('invalid'); const err = $('#nameError'); if (err) err.hidden = true; });
   const copy1 = $('#copyLink'); if (copy1) copy1.addEventListener('click', copySiteLink);
   const copy2 = $('#copyLink2'); if (copy2) copy2.addEventListener('click', copySiteLink);
   const shareBtn = $('#shareBtn'); if (shareBtn) shareBtn.addEventListener('click', shareSite);
