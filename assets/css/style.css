@@ -161,6 +161,15 @@ nav.main button[aria-current="true"] { background: #fff; color: var(--orange2); 
 }
 .today .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7ed957; margin-right: 7px; }
 .today .dot.closed { background: var(--sun); }
+/* Avviso inaugurazione forno, stasera 8 dicembre 2026: ben visibile in copertina e in Pizze. */
+.inauguration-banner {
+  display: table; font-size: 15px; font-weight: 800; line-height: 1.45; text-align: center;
+  background: var(--sun-light); color: var(--deepred);
+  border: 2px solid #fff; border-radius: 999px; padding: 10px 18px;
+  box-shadow: 0 4px 16px rgba(36, 16, 24, .4); margin: 0 auto 16px;
+}
+.inauguration-banner[hidden] { display: none; }
+#view-pizze .inauguration-banner { margin: 18px 0 0; }
 .cover-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- Pulsanti ---------- */

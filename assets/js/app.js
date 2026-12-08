@@ -49,6 +49,7 @@
     $all("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $all("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
     $all(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); });
+    updateInaugurationBanner();
     renderToday();
     renderMenu();
     renderGalleryCaptions();
@@ -57,15 +58,31 @@
 
   /* ---------- Oggi / orari ---------- */
   var DAY_KEYS = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+  /* Apertura speciale: martedì 8 dicembre 2026 sera il locale è aperto
+     per l'inaugurazione del forno Cuppone, anche se il martedì di solito
+     chiude alle 13:00. Nessun orario di chiusura preciso: fino a tardi,
+     fino alla fine dell'inaugurazione. */
+  function isInaugurationNight(now) {
+    return now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 8 &&
+      now.getHours() >= 17;
+  }
+  function updateInaugurationBanner(now) {
+    var d = now || new Date();
+    var show = d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 8;
+    $all(".inauguration-banner").forEach(function (el) { el.hidden = !show; });
+  }
   function renderToday() {
     var el = $("#today-line");
     if (!el || !config) return;
     var now = new Date();
     var key = DAY_KEYS[now.getDay()];
-    var label = config.hours && config.hours.display ? config.hours.display[key] : "";
-    var open = isOpenNow(now, key);
+    var special = isInaugurationNight(now);
+    var label = special ? t("Aperto stasera per l'inaugurazione")
+      : (config.hours && config.hours.display ? config.hours.display[key] : "");
+    var open = special ? true : isOpenNow(now, key);
     el.innerHTML = '<span class="dot' + (open ? "" : " closed") + '"></span>' +
       esc(t("Oggi")) + " · " + esc(label || t("Chiuso")) + " — " + esc(open ? t("Aperto ora") : t("Chiuso ora"));
+    updateInaugurationBanner(now);
     var rows = $all("#hours-table tr");
     rows.forEach(function (tr) { tr.classList.toggle("today-row", tr.dataset.day === key); });
   }
