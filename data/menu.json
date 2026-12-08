@@ -1,0 +1,922 @@
+[
+  {
+    "category": "Stuzzicheria",
+    "items": [
+      {
+        "name": "Patatine",
+        "description": "Patatine fritte croccanti e dorate",
+        "price": "3,50"
+      },
+      {
+        "name": "Panelle",
+        "description": "Panelle di farina di ceci · 10 pezzi",
+        "price": "4,00"
+      },
+      {
+        "name": "Crocchette di patate",
+        "description": "8 pezzi",
+        "price": "4,00"
+      },
+      {
+        "name": "Nuggets di pollo Amadori",
+        "description": "8 pezzi",
+        "price": "4,50"
+      },
+      {
+        "name": "Mucho gusto Amadori",
+        "description": "Crocchette di pollo piccanti",
+        "price": "4,50"
+      },
+      {
+        "name": "Chichky stick Amadori",
+        "description": "10 pezzi",
+        "price": "4,50"
+      },
+      {
+        "name": "Anelli di cipolla",
+        "description": "10 pezzi",
+        "price": "4,00"
+      },
+      {
+        "name": "Alette di pollo Amadori",
+        "description": "5 pezzi",
+        "price": "4,50"
+      },
+      {
+        "name": "Arrosticini",
+        "description": "Agnello · circa 20 g",
+        "price": "1,40"
+      }
+    ]
+  },
+  {
+    "category": "Burger menu",
+    "items": [
+      {
+        "name": "Hamburger",
+        "description": "Manzo 200 g, lattuga, pomodoro, salsa burger",
+        "price": "7,50"
+      },
+      {
+        "name": "Solito",
+        "description": "Manzo 200 g, lattuga, pomodoro, cheddar, bacon, salsa burger",
+        "price": "8,00"
+      },
+      {
+        "name": "Cheeseburger",
+        "description": "Manzo 200 g, lattuga, pomodoro, cheddar, salsa burger",
+        "price": "8,00"
+      },
+      {
+        "name": "Belvedere",
+        "description": "Doppio manzo 200 g, lattuga, pomodoro, cheddar, bacon, cipolla caramellata",
+        "price": "10,50"
+      },
+      {
+        "name": "Burrata burger",
+        "description": "Manzo, ciliegino essiccato, rucola, burrata, crudo di Parma, maionese al basilico",
+        "price": "11,00"
+      },
+      {
+        "name": "Chef",
+        "description": "Manzo, lattuga, pomodoro, cheddar, bacon, uovo, cipolla caramellata, maionese",
+        "price": "9,00"
+      },
+      {
+        "name": "Bastian 2.0",
+        "description": "Manzo, porchetta, formaggio affumicato, funghi, maionese al pepe nero",
+        "price": "9,50"
+      },
+      {
+        "name": "Porkburger",
+        "description": "Manzo, cheddar, bacon, pulled pork, salsa BBQ",
+        "price": "10,50"
+      },
+      {
+        "name": "Big twist",
+        "description": "Manzo, cheddar, pulled pork, uovo, patate twist, salsa BBQ",
+        "price": "10,50"
+      },
+      {
+        "name": "Special cheeseburger",
+        "description": "Manzo, cheddar, cotto di Praga, anelli di cipolla, salsa burger",
+        "price": "9,00"
+      },
+      {
+        "name": "Harchitetto",
+        "description": "Manzo, rucola, cipolla di Tropea, ventricina, primosale, maionese, salsa brasil",
+        "price": "10,00"
+      },
+      {
+        "name": "Vegan",
+        "description": "Burger vegano, lattuga, pomodoro, funghi",
+        "price": "9,00"
+      }
+    ]
+  },
+  {
+    "category": "Panini & piadine",
+    "items": [
+      {
+        "name": "Il rustico",
+        "description": "Porchetta, burrata, rucola, affumicato, pomodoro secco, pesto di basilico",
+        "price": "9,50"
+      },
+      {
+        "name": "Darrim",
+        "description": "Pollo croccante corn flakes, bacon, affumicato, rucola, funghi piccanti, patate, salsa andalusa e maionese",
+        "price": "10,00"
+      },
+      {
+        "name": "Patatoso",
+        "description": "Patatine",
+        "price": "3,50"
+      },
+      {
+        "name": "Palermitano",
+        "description": "Panelle",
+        "price": "3,50"
+      },
+      {
+        "name": "Freschissimo",
+        "description": "Bresaola, rucola, pomodoro, mozzarella, scaglie di grana",
+        "price": "7,00"
+      },
+      {
+        "name": "Il crudo",
+        "description": "Crudo di Parma, lattuga, pomodoro, mozzarella fior di latte",
+        "price": "7,00"
+      },
+      {
+        "name": "Italiano",
+        "description": "Prosciutto cotto, lattuga, pomodoro, mozzarella fior di latte",
+        "price": "6,00"
+      },
+      {
+        "name": "La undici",
+        "description": "Porchetta, scamorza affumicata, patatine, salsa rosa",
+        "price": "6,50"
+      },
+      {
+        "name": "Piccantino",
+        "description": "Ventricina, pomodoro, scamorza affumicata, funghi",
+        "price": "6,50"
+      },
+      {
+        "name": "Ilivio",
+        "description": "Bresaola, mozzarella, rucola, paté di olive nere, parmigiano",
+        "price": "7,50"
+      },
+      {
+        "name": "Er secco",
+        "description": "Porchetta, rucola, scamorza, pomodoro secco pachino",
+        "price": "7,00"
+      },
+      {
+        "name": "Peppa",
+        "description": "Porchetta, bacon, funghi piccanti, scamorza, tabasco",
+        "price": "6,50"
+      },
+      {
+        "name": "Apollo",
+        "description": "Petto di pollo, pane al formaggio affumicato, rucola, pomodoro",
+        "price": "6,00"
+      },
+      {
+        "name": "Lo svizzero",
+        "description": "Cordon bleu, lattuga, pomodoro, emmental, patatine",
+        "price": "6,00"
+      },
+      {
+        "name": "Massiccio 2.0",
+        "description": "Doppio hamburger 200 g, lattuga, bacon, svizzero, patate con buccia, salsa burger",
+        "price": "11,00"
+      },
+      {
+        "name": "Bomba",
+        "description": "Doppio hamburger, lattuga, bacon, svizzero, salame piccante, patatine, tabasco, salsa rosa",
+        "price": "11,00"
+      }
+    ]
+  },
+  {
+    "category": "Club sandwiches",
+    "items": [
+      {
+        "name": "Club sandwich",
+        "description": "Pane a cassetta, lattuga, pomodoro, bacon, prosciutto cotto, formaggio, uovo, maionese",
+        "price": "10,00"
+      },
+      {
+        "name": "Club piccante",
+        "description": "Pane a cassetta, lattuga, pomodoro, bacon, uovo, salame piccante, maionese, tabasco",
+        "price": "12,00"
+      },
+      {
+        "name": "Club sandwich di pollo",
+        "description": "Pane a cassetta, pomodoro, lattuga, uovo, formaggio, bacon",
+        "price": "12,00"
+      },
+      {
+        "name": "Club pork",
+        "description": "Pulled pork, lattuga, pomodoro, formaggio, bacon, uovo, tabasco, BBQ",
+        "price": "12,00"
+      },
+      {
+        "name": "Club chef",
+        "description": "Hamburger, lattuga, pomodoro, bacon, uovo, cipolla caramellata, formaggio, maionese",
+        "price": "12,00"
+      }
+    ]
+  },
+  {
+    "category": "Smashburger",
+    "items": [
+      {
+        "name": "Cheeseburger",
+        "description": "Pane di patate, carne smash, cheddar Kraft, cetriolini",
+        "price": "5,50"
+      },
+      {
+        "name": "Doble cheese",
+        "description": "Buns, doppia carne smash, doppio cheddar, cetriolini",
+        "price": "6,50"
+      },
+      {
+        "name": "Cheese BBQ",
+        "description": "Buns, doppia carne smash, cheddar, cipolla caramellata, cetriolini, BBQ",
+        "price": "7,50"
+      },
+      {
+        "name": "Bacon",
+        "description": "Buns, carne smash, bacon, doppio cheddar, cetriolini",
+        "price": "6,00"
+      },
+      {
+        "name": "Doble bacon",
+        "description": "Buns, doppia carne smash, pancetta, cheddar, salsa burger",
+        "price": "9,00"
+      },
+      {
+        "name": "Triple bacon",
+        "description": "Buns, tripla carne smash, pancetta, cheddar, salsa burger",
+        "price": "12,00"
+      }
+    ]
+  },
+  {
+    "category": "Taglieri",
+    "items": [
+      {
+        "name": "Piccolo",
+        "description": "Per 1–2 persone",
+        "price": "10,00"
+      },
+      {
+        "name": "Medio",
+        "description": "Per 3–4 persone",
+        "price": "20,00"
+      },
+      {
+        "name": "Grande",
+        "description": "Per 6–8 persone",
+        "price": "35,00"
+      }
+    ]
+  },
+  {
+    "category": "Pinse",
+    "items": [
+      {
+        "name": "Pinsa Parma",
+        "description": "Prosciutto crudo, mozzarella, rucola, ciliegino, scaglie",
+        "price": "12,00"
+      },
+      {
+        "name": "Pinsa Bologna",
+        "description": "",
+        "price": "12,00"
+      },
+      {
+        "name": "Pinsa Genova",
+        "description": "Prosciutto cotto, mozzarella, rucola, pesto di basilico, pomodori secchi",
+        "price": "12,00"
+      }
+    ]
+  },
+  {
+    "category": "Insalate",
+    "items": [
+      {
+        "name": "Marina",
+        "description": "Lattuga, pomodoro, rucola, mozzarella, mais, tonno, scaglie",
+        "price": "7,50"
+      },
+      {
+        "name": "Estiva",
+        "description": "Lattuga, pomodoro, rucola, mozzarella, olive, pollo, scaglie",
+        "price": "6,50"
+      },
+      {
+        "name": "Quattrostagioni",
+        "description": "Lattuga, pomodori secchi, rucola, formaggio a cubetti, stick di pollo",
+        "price": "7,00"
+      },
+      {
+        "name": "Primavera",
+        "description": "Lattuga, rucola, Philadelphia, crudo di Parma 24 mesi",
+        "price": "7,00"
+      }
+    ]
+  },
+  {
+    "category": "Dessert",
+    "items": [
+      {
+        "name": "Tiramisù",
+        "description": "Tiramisù semifreddo",
+        "price": "5,50"
+      },
+      {
+        "name": "Tartufo bianco",
+        "description": "",
+        "price": "5,50"
+      },
+      {
+        "name": "Tartufo nero",
+        "description": "",
+        "price": "5,50"
+      },
+      {
+        "name": "Semifreddo al cioccolato",
+        "description": "Con granella di biscotti al cacao",
+        "price": "5,50"
+      },
+      {
+        "name": "Semifreddo mango",
+        "description": "Yogurt variegato al mango e granella di savoiardo",
+        "price": "5,50"
+      },
+      {
+        "name": "Semifreddo arachidi",
+        "description": "Crema di arachidi e granella di noccioline",
+        "price": "5,50"
+      },
+      {
+        "name": "Semifreddo pistacchio",
+        "description": "Con granella di pistacchio",
+        "price": "6,00"
+      }
+    ]
+  },
+  {
+    "category": "Bevande",
+    "items": [
+      {
+        "name": "Acqua 50 cl",
+        "description": "",
+        "price": "1,00"
+      },
+      {
+        "name": "Gassosa",
+        "description": "",
+        "price": "1,00"
+      },
+      {
+        "name": "Tonica",
+        "description": "",
+        "price": "1,00"
+      },
+      {
+        "name": "Succhi di frutta",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Estathé limone/pesca",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Chinotto",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Coca-Cola",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Coca-Cola Zero",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Fanta",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Sprite",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Lemon Soda",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Red Bull",
+        "description": "",
+        "price": "3,00"
+      }
+    ]
+  },
+  {
+    "category": "Caffetteria",
+    "items": [
+      {
+        "name": "Caffè",
+        "description": "",
+        "price": "1,00"
+      },
+      {
+        "name": "Cappuccino",
+        "description": "",
+        "price": "1,50"
+      },
+      {
+        "name": "Cioccolata",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Tè caldo",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Tisana",
+        "description": "",
+        "price": "2,50"
+      }
+    ]
+  },
+  {
+    "category": "Aperitivi",
+    "items": [
+      {
+        "name": "Campari Soda",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Crodino",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Sanbittèr",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Cocktail San Pellegrino",
+        "description": "",
+        "price": "2,50"
+      }
+    ]
+  },
+  {
+    "category": "Cocktail",
+    "items": [
+      {
+        "name": "Margarita",
+        "description": "Tequila, Cointreau, succo di limone",
+        "price": "6,00"
+      },
+      {
+        "name": "Martini Dry",
+        "description": "Gin, dry vermouth, scorza di limone",
+        "price": "6,00"
+      },
+      {
+        "name": "Mojito",
+        "description": "Rum bianco, lime, soda, menta",
+        "price": "6,00"
+      },
+      {
+        "name": "Moscow Mule",
+        "description": "Vodka, ginger beer, limone, zenzero",
+        "price": "6,00"
+      },
+      {
+        "name": "Negroni",
+        "description": "Gin, Campari, vermouth rosso, arancia",
+        "price": "6,00"
+      },
+      {
+        "name": "Pesca Lemon",
+        "description": "Vodka alla pesca, Lemon Soda",
+        "price": "5,00"
+      },
+      {
+        "name": "Piña Colada",
+        "description": "Rum bianco, ananas, cocco",
+        "price": "6,00"
+      },
+      {
+        "name": "Sex on the Beach",
+        "description": "Vodka, vodka pesca, arancia e ananas",
+        "price": "6,00"
+      },
+      {
+        "name": "Spritz",
+        "description": "Prosecco, Aperol, soda",
+        "price": "5,00"
+      },
+      {
+        "name": "Tequila Sunrise",
+        "description": "Tequila, arancia, granatina",
+        "price": "6,00"
+      },
+      {
+        "name": "Vodka Lemon",
+        "description": "Vodka, Lemon Soda",
+        "price": "5,00"
+      },
+      {
+        "name": "Vodka Red Bull",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "4 Bianchi",
+        "description": "Vodka, Cointreau, gin, rum",
+        "price": "6,00"
+      },
+      {
+        "name": "Americano",
+        "description": "Campari, vermouth rosso, soda",
+        "price": "5,50"
+      },
+      {
+        "name": "Angelo Azzurro",
+        "description": "Gin, Cointreau, Blue Curaçao",
+        "price": "6,00"
+      },
+      {
+        "name": "B52",
+        "description": "Kahlúa, Baileys, Grand Marnier",
+        "price": "6,00"
+      },
+      {
+        "name": "Bellini",
+        "description": "Prosecco, succo di pesca",
+        "price": "5,00"
+      },
+      {
+        "name": "Black Russian",
+        "description": "Vodka, Kahlúa",
+        "price": "5,00"
+      },
+      {
+        "name": "Caipirinha",
+        "description": "Cachaça, lime, zucchero di canna",
+        "price": "6,00"
+      },
+      {
+        "name": "Caipiroska",
+        "description": "Vodka, lime, zucchero di canna",
+        "price": "6,00"
+      },
+      {
+        "name": "Cuba Libre",
+        "description": "Rum scuro, Coca-Cola",
+        "price": "6,00"
+      },
+      {
+        "name": "Gin Lemon",
+        "description": "Gin, Lemon Soda",
+        "price": "5,00"
+      },
+      {
+        "name": "Japanese",
+        "description": "Vodka, gin, rum, Midori, Lemon Soda",
+        "price": "5,50"
+      },
+      {
+        "name": "Long Island",
+        "description": "Vodka, gin, rum, limone, cola",
+        "price": "6,00"
+      }
+    ]
+  },
+  {
+    "category": "Birre",
+    "items": [
+      {
+        "name": "Peroni",
+        "description": "",
+        "price": "2,00"
+      },
+      {
+        "name": "Beck’s",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Stella Artois",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Ceres",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Tennent’s",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Semedorato",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "Corona",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Messina Cristalli di Sale",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Birra dello Stretto",
+        "description": "",
+        "price": "3,00"
+      }
+    ]
+  },
+  {
+    "category": "Amari",
+    "items": [
+      {
+        "name": "Averna",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Branca Menta",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Fernet Branca",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Jägermeister",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Montenegro",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "Petrus",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Unicum",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "Amaro del Capo",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Amara",
+        "description": "",
+        "price": "5,00"
+      }
+    ]
+  },
+  {
+    "category": "Piatti freddi",
+    "items": [
+      {
+        "name": "Bresaola",
+        "description": "Bresaola, rucola, grana",
+        "price": "8,00"
+      },
+      {
+        "name": "Freschezza",
+        "description": "Bresaola, Philadelphia, rucola, mozzarella, grana",
+        "price": "8,00"
+      },
+      {
+        "name": "Caprese",
+        "description": "Mozzarella, pomodoro, basilico",
+        "price": "5,50"
+      }
+    ]
+  },
+  {
+    "category": "Rum",
+    "items": [
+      {
+        "name": "Diplomatico",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Don Papa",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Pampero Especial",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "Havana 7",
+        "description": "",
+        "price": "6,00"
+      },
+      {
+        "name": "Pampero Aniversario",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "Zacapa 23",
+        "description": "",
+        "price": "8,00"
+      }
+    ]
+  },
+  {
+    "category": "Grappe",
+    "items": [
+      {
+        "name": "Frattina",
+        "description": "",
+        "price": "2,50"
+      },
+      {
+        "name": "903",
+        "description": "",
+        "price": "3,00"
+      },
+      {
+        "name": "Of",
+        "description": "",
+        "price": "4,00"
+      },
+      {
+        "name": "Grappa al miele",
+        "description": "",
+        "price": "3,50"
+      },
+      {
+        "name": "Diciotto Lune",
+        "description": "",
+        "price": "4,00"
+      }
+    ]
+  },
+  {
+    "category": "Whisky",
+    "items": [
+      {
+        "name": "J&B",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "Glen Grant",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "Johnnie Walker",
+        "description": "",
+        "price": "5,00"
+      },
+      {
+        "name": "Jack Daniel’s",
+        "description": "",
+        "price": "6,00"
+      },
+      {
+        "name": "Jack Daniel’s Honey",
+        "description": "",
+        "price": "6,00"
+      },
+      {
+        "name": "Chivas",
+        "description": "",
+        "price": "6,00"
+      }
+    ]
+  },
+  {
+    "category": "Gin",
+    "items": [
+      {
+        "name": "Gin Mare",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Hendrick’s",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Hendrick’s Orbium",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Bombay East",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Bombay Sapphire",
+        "description": "",
+        "price": "6,00"
+      },
+      {
+        "name": "Tanqueray",
+        "description": "",
+        "price": "6,00"
+      },
+      {
+        "name": "Tanqueray Ten",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Bloom",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Monkey 47",
+        "description": "",
+        "price": "10,00"
+      },
+      {
+        "name": "Opihr",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Bulldog",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "The Botanist",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Roku Gin",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Barmaster",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Gin Agricolo",
+        "description": "",
+        "price": "8,00"
+      },
+      {
+        "name": "Amuerte Gin",
+        "description": "",
+        "price": "13,00"
+      }
+    ]
+  }
+]

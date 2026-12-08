@@ -1,0 +1,109 @@
+{
+  "creator": {
+    "name": "Peppe — Giuseppe Maria Volpe",
+    "phoneDisplay": "+39 348 781 7925",
+    "whatsapp": "393487817925",
+    "whatsappUrl": "https://wa.me/393487817925"
+  },
+  "hours": {
+    "display": {
+      "dom": "06:30 – 01:45",
+      "gio": "06:30 – 01:45",
+      "lun": "Chiuso",
+      "mar": "06:30 – 13:00",
+      "mer": "06:30 – 01:45",
+      "sab": "06:30 – 01:45",
+      "ven": "06:30 – 01:45"
+    },
+    "timezone": "Europe/Rome",
+    "week": {
+      "dom": [
+        [
+          "06:30",
+          "01:45"
+        ]
+      ],
+      "gio": [
+        [
+          "06:30",
+          "01:45"
+        ]
+      ],
+      "lun": null,
+      "mar": [
+        [
+          "06:30",
+          "13:00"
+        ]
+      ],
+      "mer": [
+        [
+          "06:30",
+          "01:45"
+        ]
+      ],
+      "sab": [
+        [
+          "06:30",
+          "01:45"
+        ]
+      ],
+      "ven": [
+        [
+          "06:30",
+          "01:45"
+        ]
+      ]
+    }
+  },
+  "order": {
+    "note": "Gli ordini via WhatsApp non sono pagamenti online: il locale conferma disponibilità e totale.",
+    "pickupOptions": [
+      "Ritiro al banco",
+      "Asporto",
+      "Da consumare al tavolo"
+    ]
+  },
+  "reviews": {
+    "sources": [
+      {
+        "rating": "3,9/5",
+        "source": "Sluurpy",
+        "votes": 943
+      },
+      {
+        "note": "#1 di 11 caffè a Grotte",
+        "source": "Restaurant Guru"
+      }
+    ]
+  },
+  "site": {
+    "author": "Giuseppe Maria Volpe",
+    "baseUrl": "https://peppemvolpe-oss.github.io/Belvedere-Cafe-experience-/",
+    "language": "it",
+    "name": "Belvedere Café",
+    "tagline": "Il gusto di stare insieme"
+  },
+  "venue": {
+    "address": "Via Francesco Crispi, 151",
+    "city": "Grotte",
+    "country": "IT",
+    "facebookSearch": "https://www.facebook.com/search/top?q=Belvedere%20Caf%C3%A8%20Grotte",
+    "geo": {
+      "latitude": 37.406869,
+      "longitude": 13.701425
+    },
+    "instagram": "https://www.instagram.com/belvedere_cafe/",
+    "instagramHandle": "@belvedere_cafe",
+    "mapsDirections": "https://www.google.com/maps/search/?api=1&query=Belvedere+Caf%C3%A8+Via+Francesco+Crispi+151+Grotte+AG",
+    "mapsEmbed": "https://www.google.com/maps?q=Belvedere%20Caf%C3%A8%20Via%20Francesco%20Crispi%20151%20Grotte%20AG&output=embed",
+    "name": "Belvedere Café",
+    "phoneDisplay": "+39 329 081 0027",
+    "phoneTel": "+393290810027",
+    "postcode": "92020",
+    "province": "AG",
+    "region": "Sicilia",
+    "whatsapp": "393290810027",
+    "whatsappUrl": "https://wa.me/393290810027"
+  }
+}
